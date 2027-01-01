@@ -35,7 +35,9 @@ section,footer{padding:clamp(48px,7vw,96px) max(5vw,16px)}
 .band{position:relative;z-index:10;background:var(--violet);padding:0 max(5vw,16px);transition:background .25s,box-shadow .25s}
 /* Once you scroll past it, the band follows you as blurred glass. Hover makes it solid again */
 .band.follow{position:sticky;top:0;animation:drop .35s ease-out}
-.band.follow:not(:hover):not(:has(:focus-visible)){background:rgb(184 177 255/.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 -1px rgb(255 255 255/.45)}
+/* The blur stays on while the color fades, so the page behind is never sharp */
+.band.follow{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.band.follow:not(:hover):not(:has(:focus-visible)){background:rgb(184 177 255/.55);box-shadow:inset 0 -1px rgb(255 255 255/.45)}
 @keyframes drop{from{transform:translateY(-100%)}}
 /* Menu: the two pages on the left, the sections of the current page on the right */
 nav{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:0 24px;padding-block:8px}
