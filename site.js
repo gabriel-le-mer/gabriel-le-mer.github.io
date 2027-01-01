@@ -192,3 +192,13 @@ if (skills && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     if (v) timer = setTimeout(step, 2200);
   });
 }
+// Home: the moving line. Six copies of the sentence, moved by half of their length, so the loop is invisible.
+// Without motion, the sentence just stays there and wraps
+const ticker = document.querySelector('.ticker');
+if (ticker && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const line = ticker.firstElementChild, text = line.firstElementChild;
+  for (let i = 0; i < 5; i++) line.append(text.cloneNode(true));
+  [...line.children].slice(1).forEach(copy => copy.setAttribute('aria-hidden', 'true'));
+  ticker.classList.add('on');
+  whenVisible(ticker, v => ticker.classList.toggle('off', !v));
+} else if (ticker) ticker.classList.add('still');

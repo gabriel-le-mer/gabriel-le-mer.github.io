@@ -90,7 +90,7 @@ nav a:hover{color:var(--blue);background:rgb(255 255 255/.5)}
 .drops b{position:absolute;border-radius:50%;background:radial-gradient(closest-side,var(--c) 62%,transparent)}
 @keyframes arrive{from{transform:translateX(-112vw) skewX(-8deg)}}
 .lead{font-size:var(--sub);line-height:1.45}
-.now{font-weight:600;margin-top:90px}
+.hero .btns{margin-top:90px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6em}
 .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;padding:12px 22px;border-radius:99px;transition:background .15s,color .15s}
 .btn:hover{background:var(--blue-dark);color:#fff}
@@ -304,3 +304,14 @@ section:has(>.banner){position:relative}
 .typing.busy i{animation:none}
 @keyframes caret{50%{opacity:0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Moving line under the photo: the text fills the band and goes from right to left */
+.ticker{background:var(--deep);color:#fff;overflow:hidden}
+.ticker p{display:flex;width:max-content;max-width:none;margin:0;font:700 var(--title)/1.3 Outfit,sans-serif;white-space:nowrap}
+.ticker span{flex:none}
+.ticker span::after{content:"";display:inline-block;width:.2em;height:.2em;margin:0 .55em .2em;border-radius:50%;background:var(--coral)}
+.ticker.on p{animation:ticker 42s linear infinite}
+.ticker:hover p,.ticker.off p{animation-play-state:paused}
+@keyframes ticker{to{transform:translateX(-50%)}}
+/* Less motion asked: one still sentence */
+.ticker.still p{display:block;width:auto;padding:.3em max(5vw,16px);font-size:var(--sub);white-space:normal}
+.ticker.still span::after{content:none}
