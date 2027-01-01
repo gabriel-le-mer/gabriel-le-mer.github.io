@@ -161,10 +161,13 @@ iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 .clips img{object-fit:cover}
 .clips.pair>*{width:calc(50% - 7px);height:auto;aspect-ratio:16/9;object-fit:cover}
 
-.jams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.jams img{width:100%;aspect-ratio:5/4;object-fit:cover;margin-bottom:16px;border-radius:var(--r)}
+.jams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
+@media(max-width:1100px){.jams{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jams img,.jams video{width:100%;aspect-ratio:5/4;object-fit:cover;margin-bottom:16px;border-radius:var(--r)}
 .jams .fit{object-fit:contain;background:var(--pink);padding:20px}
 .jams p{margin:0}
+.jams .tech{margin:10px 0}
+.jams .tech li{background:var(--white)}
 .jams .meta+p{margin-top:.5em}
 /* The whole card is clickable */
 .jams article{position:relative;transition:transform .15s}
