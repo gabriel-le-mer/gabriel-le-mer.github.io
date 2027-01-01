@@ -54,6 +54,7 @@ dt{font-size:14px}dd{margin:0;font-weight:600}
 .video{position:relative;display:block}
 .video img{width:100%;height:auto}
 .video span{position:absolute;left:16px;bottom:16px;background:var(--blue);color:#fff;font-weight:600;padding:10px 18px;border-radius:99px}
+.video.right span{left:auto;right:16px}
 .video:hover span{background:var(--ink)}
 iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 .figs{list-style:none;margin:clamp(28px,4vw,52px) 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
