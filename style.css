@@ -37,8 +37,7 @@ nav a:hover{color:var(--blue)}
 .btn.alt:hover{background:var(--ink);color:#fff}
 
 .role{font-weight:600}
-.steam{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--blue);color:#fff;transition:transform .15s}
-.steam:hover{background:var(--ink);transform:scale(1.06)}
+.steam{display:inline-flex;align-items:center;gap:10px}
 .head{display:flex;align-items:center;gap:20px;margin-bottom:24px}
 .head img{height:clamp(76px,8vw,104px);width:auto;flex:none}
 .head h2{margin-bottom:.15em}.head p{margin:0}
