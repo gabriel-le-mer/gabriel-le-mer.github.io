@@ -201,4 +201,15 @@ if (ticker && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   [...line.children].slice(1).forEach(copy => copy.setAttribute('aria-hidden', 'true'));
   ticker.classList.add('on');
   whenVisible(ticker, v => ticker.classList.toggle('off', !v));
+  // The speech bubble follows the mouse but stays inside the screen, and its tail stays on the mouse
+  const say = document.createElement('div');
+  say.className = 'say';
+  say.setAttribute('aria-hidden', 'true');
+  say.textContent = text.textContent;
+  ticker.append(say);
+  ticker.addEventListener('pointermove', e => {
+    const half = say.offsetWidth / 2, x = Math.min(Math.max(e.clientX, half + 12), ticker.clientWidth - half - 12);
+    say.style.setProperty('--x', x + 'px');
+    say.style.setProperty('--tail', Math.min(Math.max(e.clientX - x + half, 22), 2 * half - 22) + 'px');
+  });
 } else if (ticker) ticker.classList.add('still');
