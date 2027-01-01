@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gabriel Le Mer, game programmer</title>
+<meta name="claude:search" content="Portfolio of a junior game programmer working in Unity C# and Unreal. It shows a Steam game, professional VR and WebGL work, school games and game jams, with gameplay clips and what was coded on each project. Pink, violet and blue one-page website.">
+<meta name="description" content="Gabriel Le Mer, junior game programmer. Unity C#, also Unreal C++ and Blueprints. Gameplay, AI, UI, tools and optimization.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Syne:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#games">More games</a>
+    <a href="#jams">Game jams</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="hero-in">
+    <div class="hero-text">
+      <h1>Hi! I'm Gabriel Le&nbsp;Mer</h1>
+      <p class="lead">Junior game programmer. I work in Unity&nbsp;C#, and also in Unreal with C++ and Blueprints.</p>
+      <p>I like gameplay, AI and game feel. I released a game on Steam, and I have worked on VR and WebGL projects for companies.</p>
+      <p class="now">Available now, full-time or freelance. Paris or remote.</p>
+      <p class="btns"><a class="btn" href="#work">See my work</a> <a class="btn alt" href="#contact">Contact me</a></p>
+    </div>
+    <img src="img/portrait.webp" alt="Gabriel Le Mer in profile" width="1219" height="900">
+  </div>
+</header>
+
+<main id="work">
+
+<!-- ============ SUPERSUPERMARKET ============ -->
+<section class="project white" id="supersupermarket">
+  <div class="wrap">
+    <h2>SuperSuperMarket!</h2>
+    <p class="role">Founder and lead programmer, Perkaholics Studio</p>
+    <div class="split">
+      <a class="video" data-yt="eXWoqiH1_q8" href="https://www.youtube.com/watch?v=eXWoqiH1_q8"><img src="img/ssm-trailer.jpg" alt="SuperSuperMarket! trailer" width="1280" height="720"><span>Watch the trailer</span></a>
+      <div>
+        <p>A 3D management game where you build your shop, sell, and try to stay in town. I started it alone, then built a team of designers and artists to finish it.</p>
+        <dl>
+          <div><dt>Team</dt><dd>6 people</dd></div>
+          <div><dt>My time on it</dt><dd>18 months</dd></div>
+          <div><dt>Made with</dt><dd>Unity, C#</dd></div>
+          <div><dt>Released</dt><dd>August 2024, PC</dd></div>
+        </dl>
+        <p><a class="btn" href="https://store.steampowered.com/app/2954000/SuperSuperMarket/">See it on Steam</a></p>
+      </div>
+    </div>
+    <ul class="figs">
+      <li><b>3,400+</b> players on Steam</li>
+      <li><b>91%</b> positive reviews (24 reviews)</li>
+      <li><b>30</b> customers in the shop at once</li>
+    </ul>
+    <div class="coded">
+      <article>
+        <video src="img/ssm-customers.mp4" autoplay muted loop playsinline aria-label="Customers walking in the shop"></video>
+        <h3>Customer AI</h3>
+        <p>Customers use a state machine and Unity's NavMesh. They take products, ask for help, and get annoyed if they wait too long at the checkout or if the floor is dirty. There are 6 profiles, including thieves and protesters.</p>
+      </article>
+      <article>
+        <video src="img/ssm-construction.mp4" autoplay muted loop playsinline aria-label="Building the shop"></video>
+        <h3>Building system</h3>
+        <p>Each piece has snap points that I placed by hand, and close pieces snap together. Then a check looks for gaps in the walls and floors of the shop. Decorations and lights use the same system.</p>
+      </article>
+    </div>
+    <div class="shots">
+      <img src="img/ssm-shop.jpg" alt="Talking to a character in SuperSuperMarket!" loading="lazy">
+      <img src="img/ssm-builder.jpg" alt="Builder mode seen from above" loading="lazy">
+      <img src="img/ssm-levelup.jpg" alt="Level up screen" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLARITY ============ -->
+<section class="project violet" id="clarity">
+  <div class="wrap">
+    <div class="split even">
+      <div>
+        <h2>Clarity</h2>
+        <p class="role">Unity VR developer, 6-month internship, then freelance</p>
+        <p>I worked on VR apps for Meta Quest 3. I ported the main app so that it runs on the headset alone, and I delivered three other apps.</p>
+        <dl>
+          <div><dt>Team</dt><dd>5 people</dd></div>
+          <div><dt>When</dt><dd>February to July 2026</dd></div>
+          <div><dt>Made with</dt><dd>Unity XR, C#, Quest 3</dd></div>
+          <div><dt>Delivered alone</dt><dd>3 VR apps</dd></div>
+        </dl>
+      </div>
+      <figure class="fps">
+        <figcaption>Frame rate of the V3 app</figcaption>
+        <div class="bar before"><span>Before</span><b>20 FPS</b></div>
+        <div class="bar after"><span>After</span><b>80 FPS</b></div>
+        <p>I joined this project as a freelancer, on existing code. I helped get it to 80 FPS with light baking and mesh optimization. A colleague did part of the meshes.</p>
+      </figure>
+    </div>
+    <div class="coded three">
+      <article><h3>Port to Quest 3</h3><p>I built the standalone Android version, which runs at a steady 80 Hz on the headset.</p></article>
+      <article><h3>Unity Editor tools</h3><p>I made a hub with the tools we used every day: automatic builds, game speed and scene navigation. It saved the team a lot of time.</p></article>
+      <article><h3>Three apps, on my own</h3><p>I wrote them around a state machine. Each step is a separate state, so it is easy to go back one step or add a new one.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GROUPAMA ============ -->
+<section class="project pink" id="groupama">
+  <div class="wrap">
+    <h2>Groupama</h2>
+    <p class="role">Game programmer, fixed-term contract</p>
+    <div class="split even">
+      <div>
+        <p>A serious game that runs in the browser, on phones and on desktop. I was the only programmer on the project.</p>
+        <dl>
+          <div><dt>Team</dt><dd>5 people, 1 programmer</dd></div>
+          <div><dt>When</dt><dd>June to November 2025</dd></div>
+          <div><dt>Made with</dt><dd>Unity, C#, WebGL</dd></div>
+          <div><dt>Runs on</dt><dd>Mobile and desktop</dd></div>
+        </dl>
+      </div>
+      <div class="stack">
+        <article><h3>A lot of UI</h3><p>I built the screens so that they adapt to any screen size, from a phone to a desktop monitor.</p></article>
+        <article><h3>Memory and performance</h3><p>I used the Unity Profiler and the Memory Profiler to find the problems. Then I added object pooling and reduced allocations, so the garbage collector runs less often.</p></article>
+        <article><h3>Game systems</h3><p>Avatar customization, the day cycle, and the selection of candidates.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ MORE GAMES ============ -->
+<section class="white" id="games">
+  <div class="wrap">
+    <h2>More games</h2>
+
+    <article class="game" id="into-the-groove">
+      <div class="media"><img src="img/itg-cover.jpg" alt="Into the Groove cover art" loading="lazy"></div>
+      <div>
+        <h3>Into the Groove</h3>
+        <p class="role">Game programmer. Android, Unity C#, 4 weeks in 2025, team of 8 with 2 programmers</p>
+        <p>A mobile game that mixes puzzles and turn-based tactics. I programmed the grids, the movement and the enemy AI. Each enemy reacts in its own way to where your ships are. I also did the game feel, the animations and the mobile optimization.</p>
+        <p><a href="https://williamreppelin.itch.io/into-the-groove">Play it on itch.io</a></p>
+      </div>
+      <div class="clips">
+        <video src="img/itg-a.mp4" autoplay muted loop playsinline aria-label="Three enemy behaviors"></video>
+        <video src="img/itg-b.mp4" class="tall" autoplay muted loop playsinline aria-label="Grid movement on a phone"></video>
+      </div>
+    </article>
+
+    <article class="game" id="dead-meat-motors">
+      <div class="media"><img src="img/dmm-cover.jpg" alt="Dead Meat Motors title screen" loading="lazy"></div>
+      <div>
+        <h3>Dead Meat Motors</h3>
+        <p class="role">Game programmer. PC, Unreal Engine, C++ and Blueprints, September to December 2025, team of 8</p>
+        <p>A couch co-op game where you defend a truck against zombies. I worked on the zombie AI, the turrets and the ammo types. I also worked on the game feel and the camera, so that the screen stays readable with several players.</p>
+        <p><a href="https://williamreppelin.itch.io/deadmeatmotors">Play it on itch.io</a></p>
+      </div>
+      <div class="clips one"><img src="img/dmm-play.jpg" alt="The truck on the road, seen from above" loading="lazy"></div>
+    </article>
+
+    <article class="game" id="armless-hero">
+      <div class="media"><a class="video" data-yt="r238pqnE0aQ" href="https://www.youtube.com/watch?v=r238pqnE0aQ"><img src="img/ah-cover.jpg" alt="Armless Hero gameplay video" loading="lazy"><span>Watch the video</span></a></div>
+      <div>
+        <h3>Armless Hero</h3>
+        <p class="role">Game programmer. PC, Unreal Blueprints, 4 weeks in 2025</p>
+        <p>A first-person action game where you fight with telekinesis. I made the telekinesis: each object has its own mass and shape, follows your aim smoothly, and keeps its speed when you throw it. I also made the bombs and the potions.</p>
+        <p><a href="https://trixeen.itch.io/armlesshero">Play it on itch.io</a></p>
+      </div>
+      <div class="clips">
+        <video src="img/ah-tele.mp4" autoplay muted loop playsinline aria-label="Telekinesis"></video>
+        <video src="img/ah-inter.mp4" autoplay muted loop playsinline aria-label="Objects and interactions"></video>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ GAME JAMS ============ -->
+<section class="violet" id="jams">
+  <div class="wrap">
+    <h2>10+ game jams, two 2nd places</h2>
+    <div class="jams">
+      <article><img src="img/jam-love.jpg" alt="Love Strike artwork" loading="lazy"><h3>Love Strike</h3><p>2nd place, CS Studio jam. Rhythm game and dating game. I was the only programmer.</p></article>
+      <article><div class="noimg">Hello World</div><h3>Hello World</h3><p>2nd place, Hauts-de-Seine jam (ages 18 to 24). A game about a home AI. I was the only programmer.</p></article>
+      <article><img class="fit" src="img/jam-ink.png" alt="Ink Rebels logo" loading="lazy"><h3>Ink Rebels</h3><p>Made in 3 days with a team of 5. I worked on gameplay, AI, game feel and UI.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="pink" id="about">
+  <div class="wrap split even">
+    <div>
+      <h2>About me</h2>
+      <p>I have a Bachelor's in Game Programming from IIM Digital School in Paris (2026). I founded Perkaholics Studio in 2023 to make my own games.</p>
+      <p>I use Unity, C#, Unreal, C++, Git, Rider, Visual Studio, Blender and Jira. I also use Claude Code for prototypes and as support on professional projects.</p>
+      <p>I speak French, and I use English every day (B2). Outside of work, I cook, lift weights and play table tennis in a club.</p>
+    </div>
+    <img src="img/about.jpg" alt="Gabriel presenting a game on stage" loading="lazy" width="1200" height="800">
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Want to work together?</h2>
+    <p><a class="mail" href="mailto:lemergabriel55@gmail.com">lemergabriel55@gmail.com</a></p>
+    <p class="links"><a href="https://www.linkedin.com/in/gabriel-lemer/">LinkedIn</a> <a href="https://github.com/PerkaBrioche">GitHub</a></p>
+  </div>
+</footer>
+
+<script>
+{
+  // On the real site, videos play in the page. Elsewhere, the link opens YouTube.
+  if (location.hostname.endsWith('github.io')) {
+    document.querySelectorAll('[data-yt]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1`;
+      f.allow = 'autoplay; fullscreen';
+      f.allowFullscreen = true;
+      f.title = a.querySelector('img').alt;
+      a.replaceWith(f);
+    }));
+  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.querySelectorAll('video').forEach(v => { v.autoplay = false; v.pause(); });
+}
+</script>
+</body>
+</html>
