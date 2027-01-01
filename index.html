@@ -9,7 +9,7 @@
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Syne:wght@600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=33">
 </head>
 <body>
 <!-- Icons for the tools, used in each project -->
@@ -37,20 +37,19 @@
       <p class="now">Available now, full-time or freelance. Paris or remote.</p>
       <p class="btns"><a class="btn" href="#highlights">See my work</a> <a class="btn alt" href="#contact">Contact me</a></p>
     </div>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo-big" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="6"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"/></filter></svg>
-    <div class="me"><div class="me-in"><i class="echo far"></i><i class="echo near"></i><img src="img/portrait.webp?v=3" alt="Gabriel Le Mer in profile" width="1934" height="1528"></div></div>
+    <div class="me"><div class="me-in"><img class="far" src="img/silhouette-far.webp" alt="" width="1200" height="948"><img class="near" src="img/silhouette-near.webp" alt="" width="1200" height="948"><img class="photo" src="img/portrait.webp?v=3" srcset="img/portrait-1280.webp 1280w, img/portrait.webp?v=3 1934w" sizes="(max-width:800px) 108vw, min(67vw, 960px)" alt="Gabriel Le Mer in profile" width="1934" height="1528"></div></div>
     <script>
     // Entrance: once the photo is ready and the page is on screen, it slides in from the left. Only when the page loads
     (async()=>{
     const back=document.referrer.startsWith(location.origin)&&performance.getEntriesByType('navigation')[0]?.type!=='reload';
     if(back)return; // coming back from the other page: no need to play it again
     const m=document.querySelector('.me');m.classList.add('wait');
-    try{await m.querySelector('img').decode()}catch{}
+    await Promise.allSettled([...m.querySelectorAll('img')].map(i=>i.decode()));
     if(document.hidden)await new Promise(r=>document.addEventListener('visibilitychange',r,{once:true}));
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)drops(m.querySelector('.me-in'));
     m.classList.replace('wait','enter')})();
     // Bubbles that come off the back of the two silhouettes. Each layer moves exactly like its silhouette.
-    // A hidden "root" circle stays inside the silhouette, so the bubble stretches like liquid before it lets go
+    // They start inside it, in the same color, so they look like liquid before they let go
     function drops(box){
       const w=box.offsetWidth,hgt=box.offsetHeight,rand=(a,b)=>a+Math.random()*(b-a);
       // [left edge of the photo in %, height in %, moment it comes off in ms, color of the gradient there]
@@ -64,11 +63,9 @@
           const add=(d,left,frames,time)=>{const b=document.createElement('b');
             b.style.cssText=`width:${d}px;height:${d}px;left:${left-d/2}px;top:${hgt*y/100-d/2}px;background:${color}`;
             layer.append(b);b.animate(frames,{duration:time,delay,easing:'ease-out',fill:'both'})};
-          const edge=w*x/100;
-          add(size*1.3,edge+size*.75,[{transform:'scale(0)'},{transform:'scale(1)',offset:.15},{transform:'scale(1)',offset:.5},{transform:'scale(0)'}],900);
-          add(size,edge+size*.5,[
-            {transform:'scale(0)'},
-            {transform:`translate(${away*.3}px,${up*.2}px) scale(1.45,.8)`,offset:.2},
+          add(size,w*x/100+size*.7,[
+            {transform:'scale(.4)'},
+            {transform:`translate(${away*.3}px,${up*.2}px) scale(1.9,.7)`,offset:.2},
             {transform:`translate(${away*.68}px,${up*.6}px) scale(.82,1.22)`,offset:.42},
             {transform:`translate(${away*.9}px,${up*.9}px) scale(1.08,.94)`,offset:.62},
             {transform:`translate(${away}px,${up*1.1}px) scale(1)`,offset:.8},
@@ -91,7 +88,8 @@
         <a class="video" data-yt="eXWoqiH1_q8" href="https://www.youtube.com/watch?v=eXWoqiH1_q8"><img src="img/ssm-trailer.jpg" alt="SuperSuperMarket! trailer" width="1280" height="720"><span>Watch the trailer</span></a>
         <div>
           <h3 class="name">SuperSuperMarket!</h3>
-          <p class="role">Lead programmer and producer</p>
+          <div class="head by"><img src="img/logo-perkaholics.png" alt="Perkaholics Studio logo" width="480" height="324"><div><p class="role">Lead programmer and producer</p>
+          <p class="meta">Perkaholics Studio</p></div></div>
           <ul class="tech"><li><svg aria-hidden="true"><use href="#i-unity"/></svg>Unity</li><li><svg aria-hidden="true"><use href="#i-cs"/></svg>C#</li></ul>
           <p>A 3D management game where you build your shop, sell, and try to stay in town. I started it alone, then built a team of designers and artists to finish it.</p>
           <p class="btns"><a class="btn" href="projects.html#supersupermarket">See the project</a> <a class="btn store" href="https://store.steampowered.com/app/2954000/SuperSuperMarket/">See it on Steam <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></a></p>
@@ -158,6 +156,6 @@
     </ul>
   </div>
 </footer>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=6"></script>
 </body>
 </html>

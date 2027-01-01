@@ -1,4 +1,8 @@
 // Shared by the two pages
+// Runs fn(true) when an element comes near the screen and fn(false) when it leaves, so nothing moves for free
+function whenVisible(el, fn, margin = '0px') {
+  new IntersectionObserver(e => fn(e[e.length - 1].isIntersecting), { rootMargin: margin }).observe(el);
+}
 // The top band starts to follow once it has left the screen, and goes back to normal at the very top
 {
   const band = document.querySelector('.band');
@@ -53,9 +57,10 @@
     pill.classList.toggle('slide', slides);
     if (slides && i !== last && !calm.matches) bubbles(Math.sign(i - last));
     last = i;
-    pill.style.cssText = `left:${a.offsetLeft - goo.offsetLeft}px;top:${a.offsetTop - goo.offsetTop}px;width:${a.offsetWidth}px;height:${a.offsetHeight}px`;
+    pill.style.cssText = `transform:translate(${a.offsetLeft - goo.offsetLeft}px,${a.offsetTop - goo.offsetTop}px);width:${a.offsetWidth}px;height:${a.offsetHeight}px`;
     pill.classList.add('on');
   };
+  let shown = -2, queued = false;
   let clicked = -1, arrived = false; // a clicked section stays lit until you scroll again
   const update = () => {
     let now = clicked;
@@ -63,19 +68,44 @@
       sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= innerHeight * .4) now = i; });
       if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) now = sections.length - 1;
     }
-    links.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    move(now);
+    if (now !== shown) { // only touch the page when the section really changes
+      shown = now;
+      links.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      move(now);
+    }
     if (scrollY > band.offsetHeight + 60) band.classList.add('follow');
     else if (scrollY < 3) band.classList.remove('follow');
   };
   links.forEach((a, i) => a.addEventListener('click', () => { clicked = i; arrived = false; update(); }));
   ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => { clicked = -1; }, { passive: true }));
   addEventListener('scrollend', () => { arrived = true; });
-  addEventListener('scroll', () => { if (arrived) clicked = -1; update(); }, { passive: true });
-  addEventListener('resize', update);
-  document.fonts?.ready.then(update);
+  addEventListener('scroll', () => { 
+    if (arrived) clicked = -1;
+    if (queued) return; // at most once per frame
+    queued = true;
+    requestAnimationFrame(() => { queued = false; update(); });
+  }, { passive: true });
+  const place = () => { shown = -2; update(); };
+  addEventListener('resize', place);
+  document.fonts?.ready.then(place);
   update();
 }
+// Small bubbles that rise slowly in the big category banners, mostly on the right so the title stays clear
+document.querySelectorAll('.banner').forEach((banner, n) => {
+  // [position in %, size in px, seconds to cross the banner]
+  const list = [[38, 9, 19], [52, 16, 25], [61, 8, 17], [70, 24, 30], [79, 12, 21], [87, 18, 27], [95, 10, 18]];
+  const box = document.createElement('div');
+  box.className = 'rise';
+  box.setAttribute('aria-hidden', 'true');
+  list.forEach(([x, size, time], i) => {
+    const b = document.createElement('i');
+    // each banner gets a slightly different layout, and bubbles are already on their way when you arrive
+    b.style.cssText = `left:${(x + n * 4 + (i % 2) * n * 2 - 4)}%;width:${size}px;height:${size}px;animation-duration:${time}s;animation-delay:-${(i * 7.3 + n * 4.1) % time}s`;
+    box.append(b);
+  });
+  banner.prepend(box);
+  whenVisible(box, on => box.classList.toggle('on', on));
+});
 // Menu links scroll softly, but a link from the other page lands directly on its project
 addEventListener('load', () => requestAnimationFrame(() => document.documentElement.classList.add('smooth')));
 // On the real site, videos play in the page. Elsewhere, the link opens YouTube.
@@ -90,5 +120,8 @@ if (location.hostname.endsWith('github.io')) {
     a.replaceWith(f);
   }));
 }
-if (matchMedia('(prefers-reduced-motion: reduce)').matches)
-  document.querySelectorAll('video').forEach(v => { v.autoplay = false; v.pause(); });
+// Gameplay clips: loaded just before they are seen, and paused when they are not
+document.querySelectorAll('video[data-play]').forEach(v => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.preload = 'metadata'; v.controls = true; return; }
+  whenVisible(v, on => on ? v.play().catch(() => {}) : v.pause(), '200px');
+});
