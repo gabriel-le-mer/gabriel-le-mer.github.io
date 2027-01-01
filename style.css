@@ -143,12 +143,14 @@ section:has(>.banner){padding-top:0}
 /* Top of the Games & Projects page */
 .top{padding:clamp(36px,5vw,72px) max(5vw,16px)}
 .top h1{line-height:1}.top .lead{margin:0}
-/* Home: two cards, then small covers */
+/* Home: one big card, two cards, then small covers */
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.cards article{background:var(--pink);border-radius:var(--r);padding:clamp(20px,2.6vw,36px);display:flex;flex-direction:column}
+.card,.cards article{background:var(--pink);border-radius:var(--r);padding:clamp(20px,2.6vw,36px)}
+.card{margin-bottom:20px}.card .figs{margin-bottom:0}
+.cards article{display:flex;flex-direction:column}
 .cards .shot{width:100%;margin-bottom:22px}
 .cards .head{margin-bottom:18px}
-.cards .tech li{background:var(--white)}
+.card .tech li,.cards .tech li{background:var(--white)}
 .cards .btns{margin:auto 0 0;padding-top:8px}
 .also{margin:clamp(36px,4.5vw,60px) 0 18px}
 .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
