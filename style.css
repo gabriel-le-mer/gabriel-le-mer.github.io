@@ -199,7 +199,7 @@ footer a:focus-visible{outline-color:var(--white)}
   .figs{gap:12px}.figs b{font-size:clamp(25px,6.6vw,44px)}.figs li{font-size:15px;line-height:1.35}
 }
 /* Small screens: pages on a first line, sections on a second one. Only the second line follows you */
-@media(max-width:760px){
+@media(max-width:880px){
   nav{flex-direction:column;padding-block:6px}
   nav div{justify-content:space-between}
   .pages{height:45px;align-items:center;justify-content:flex-start}
@@ -210,7 +210,7 @@ footer a:focus-visible{outline-color:var(--white)}
   .cards{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:520px){
-  .here{font-size:clamp(12.5px,3.7vw,16px)}.here a{padding-inline:2vw}
+  .wide{display:none}.here{font-size:clamp(12.5px,3.7vw,16px)}.here a{padding-inline:2vw}
   .thumbs{grid-template-columns:minmax(0,1fr)}
   .shots{grid-template-columns:minmax(0,1fr)}
   .clips{flex-direction:column;align-items:center}
