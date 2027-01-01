@@ -80,8 +80,8 @@ iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 .game:last-child{padding-bottom:0}
 .media img{width:100%;height:auto}
 .clips{grid-column:1/-1;display:flex;gap:14px;justify-content:center;background:var(--pink);border-radius:var(--r);padding:14px}
-.clips video{height:clamp(150px,26vw,330px);width:auto;border-radius:8px;object-fit:contain}
-.clips.one{padding:0}.clips.one img{width:100%}
+.clips video,.clips img{height:clamp(150px,26vw,330px);width:auto;border-radius:8px;object-fit:contain}
+.clips img{object-fit:cover}
 
 .jams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .jams img{width:100%;aspect-ratio:5/4;object-fit:cover;margin-bottom:16px;border-radius:var(--r)}
@@ -110,6 +110,6 @@ footer a{color:#fff}
 @media(max-width:520px){
   .shots{grid-template-columns:minmax(0,1fr)}
   .clips{flex-direction:column;align-items:center}
-  .clips video{height:auto;width:100%}.clips .tall{width:60%}
+  .clips video,.clips img{height:auto;width:100%}.clips .tall{width:60%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
