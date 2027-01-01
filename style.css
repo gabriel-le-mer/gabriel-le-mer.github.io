@@ -48,6 +48,11 @@ nav a:hover{color:var(--blue);background:rgb(255 255 255/.5)}
 .here{position:relative}
 .here a{position:relative;z-index:1;transition:background .2s,color .3s}
 .here a[aria-current]{color:#fff;background:none}
+/* Layer for the pill and its bubbles. .wet = the liquid effect, only while it moves */
+.goo{position:absolute;inset:-30px -12px;pointer-events:none}
+.goo svg{position:absolute}
+.goo.wet{filter:url(#goo)}
+.bubble{position:absolute;border-radius:50%;background:var(--blue)}
 /* The blue pill that slides from one section to the next */
 .pill{position:absolute;border-radius:99px;background:var(--blue);opacity:0;transition:opacity .25s}
 .pill.on{opacity:1}

@@ -5,15 +5,55 @@
   // The menu shows the section you are in: the last one whose top has passed 40% of the screen
   const links = [...band.querySelectorAll('.here a')];
   const sections = links.map(a => document.querySelector(a.hash));
-  // The pill slides under the name of the current section
-  const pill = document.createElement('span');
-  pill.className = 'pill';
-  band.querySelector('.here').prepend(pill);
+  // The pill slides under the name of the current section. It lives in a small layer with a "liquid" filter,
+  // so the bubbles look stuck to it before they come off
+  const here = band.querySelector('.here');
+  here.insertAdjacentHTML('afterbegin', `<span class="goo" aria-hidden="true"><svg width="0" height="0"><filter id="goo" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation="4"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"/></filter></svg><span class="pill"></span></span>`);
+  const goo = here.querySelector('.goo'), pill = here.querySelector('.pill');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const rand = (a, b) => a + Math.random() * (b - a);
+  // One bubble: comes out of the pill at (x, y), stretches, floats away, then pops
+  const bubble = (x, y, dx, dy, size) => {
+    const b = document.createElement('span');
+    b.className = 'bubble';
+    b.style.cssText = `left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px`;
+    goo.append(b);
+    b.animate([
+      { transform: 'translate(0,0) scale(1)' },
+      { transform: `translate(${dx * .5}px,${dy * .5}px) scale(1.5,.75)`, offset: .25 },
+      { transform: `translate(${dx * .85}px,${dy * .85}px) scale(.8,1.25)`, offset: .5 },
+      { transform: `translate(${dx}px,${dy}px) scale(1.05,.95)`, offset: .7 },
+      { transform: `translate(${dx * 1.1}px,${dy * 1.15}px) scale(0)` }
+    ], { duration: rand(650, 950), easing: 'ease-out' }).onfinish = () => b.remove();
+  };
+  let last = -1, timers = [];
+  const bubbles = dir => {
+    timers.forEach(clearTimeout);
+    pill.animate([{ scale: '1 1' }, { scale: '1.06 .74', offset: .3 }, { scale: '.95 1.14', offset: .62 }, { scale: '1.02 .96', offset: .82 }, { scale: '1 1' }], { duration: 620 });
+    const spot = side => { // where the pill is right now
+      const g = goo.getBoundingClientRect(), p = pill.getBoundingClientRect();
+      return [(side > 0 ? p.right - 12 : p.left + 12) - g.left, p.top + p.height / 2 - g.top];
+    };
+    // A trail behind the pill while it moves, then a splash in front when it stops
+    timers = [30, 75, 120, 165, 215, 270].map((t, n) => setTimeout(() => {
+      const [x, y] = spot(-dir);
+      bubble(x, y, -dir * rand(16, 44), (n % 2 ? 1 : -1) * rand(3, 20), rand(11, 19));
+    }, t)).concat([340, 365, 390].map((t, n) => setTimeout(() => {
+      const [x, y] = spot(dir);
+      bubble(x, y, dir * rand(14, 26), (n - 1) * rand(13, 20), rand(9, 14));
+    }, t)));
+    goo.classList.add('wet');
+    timers.push(setTimeout(() => goo.classList.remove('wet'), 1450));
+  };
   const move = i => {
-    if (i < 0) return pill.classList.remove('on');
+    if (i < 0) { last = -1; return pill.classList.remove('on'); }
     const a = links[i];
-    pill.classList.toggle('slide', pill.classList.contains('on')); // no slide when it first appears
-    pill.style.cssText = `left:${a.offsetLeft}px;top:${a.offsetTop}px;width:${a.offsetWidth}px;height:${a.offsetHeight}px`;
+    const slides = pill.classList.contains('on'); // no slide when it first appears
+    pill.classList.toggle('slide', slides);
+    if (slides && i !== last && !calm.matches) bubbles(Math.sign(i - last));
+    last = i;
+    pill.style.cssText = `left:${a.offsetLeft - goo.offsetLeft}px;top:${a.offsetTop - goo.offsetTop}px;width:${a.offsetWidth}px;height:${a.offsetHeight}px`;
     pill.classList.add('on');
   };
   let clicked = -1, arrived = false; // a clicked section stays lit until you scroll again
