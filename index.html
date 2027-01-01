@@ -9,7 +9,7 @@
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Syne:wght@600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 
@@ -38,7 +38,8 @@
 <!-- ============ SUPERSUPERMARKET ============ -->
 <section class="project white" id="supersupermarket">
   <div class="wrap">
-    <h2>SuperSuperMarket!</h2>
+    <header class="cat"><h2>Work</h2><p>My game on Steam and my professional projects</p></header>
+    <h3 class="name">SuperSuperMarket!</h3>
     <p class="role">Lead programmer and producer</p>
     <div class="split">
       <a class="video" data-yt="eXWoqiH1_q8" href="https://www.youtube.com/watch?v=eXWoqiH1_q8"><img src="img/ssm-trailer.jpg" alt="SuperSuperMarket! trailer" width="1280" height="720"><span>Watch the trailer</span></a>
@@ -61,12 +62,12 @@
     <div class="coded">
       <article>
         <video src="img/ssm-customers.mp4" autoplay muted loop playsinline aria-label="Customers walking in the shop" width="608" height="174"></video>
-        <h3>Customer AI</h3>
+        <h4>Customer AI</h4>
         <p>Customers use a state machine and Unity's NavMesh. They take products, ask for help, and get annoyed if they wait too long at the checkout or if the floor is dirty. There are 6 profiles, including thieves and protesters, and up to 30 customers at once.</p>
       </article>
       <article>
         <video src="img/ssm-construction.mp4" autoplay muted loop playsinline aria-label="Building the shop" width="608" height="174"></video>
-        <h3>Building system</h3>
+        <h4>Building system</h4>
         <p>Each piece has snap points that I placed by hand, and close pieces snap together. Then a check looks for gaps in the walls and floors of the shop. Decorations and lights use the same system.</p>
       </article>
     </div>
@@ -79,11 +80,11 @@
 </section>
 
 <!-- ============ CLARITY ============ -->
-<section class="project violet" id="clarity">
+<section class="project white" id="clarity">
   <div class="wrap">
     <div class="split even">
       <div>
-        <div class="head"><img src="img/logo-clarity.png" alt="Clarity logo" width="320" height="320"><div><h2>Clarity</h2>
+        <div class="head"><img src="img/logo-clarity.png" alt="Clarity logo" width="320" height="320"><div><h3 class="name">Clarity</h3>
         <p class="role">Unity VR developer</p>
         <p class="meta">6-month internship, then freelance</p></div></div>
         <p>I worked on VR apps for Meta Quest 3. I ported the main app so that it runs on the headset alone, and I delivered three other apps.</p>
@@ -102,17 +103,17 @@
       </figure>
     </div>
     <div class="coded three">
-      <article><h3>Port to Quest 3</h3><p>I built the standalone Android version, which runs at a steady 80 Hz on the headset.</p></article>
-      <article><h3>Unity Editor tools</h3><p>I made a hub with the tools we used every day: automatic builds, game speed and scene navigation. It saved the team a lot of time.</p></article>
-      <article><h3>Three apps, on my own</h3><p>I wrote them around a state machine. Each step is a separate state, so it is easy to go back one step or add a new one.</p></article>
+      <article><h4>Port to Quest 3</h4><p>I built the standalone Android version, which runs at a steady 80 Hz on the headset.</p></article>
+      <article><h4>Unity Editor tools</h4><p>I made a hub with the tools we used every day: automatic builds, game speed and scene navigation. It saved the team a lot of time.</p></article>
+      <article><h4>Three apps, on my own</h4><p>I wrote them around a state machine. Each step is a separate state, so it is easy to go back one step or add a new one.</p></article>
     </div>
   </div>
 </section>
 
 <!-- ============ GROUPAMA ============ -->
-<section class="project pink" id="groupama">
+<section class="project white" id="groupama">
   <div class="wrap">
-    <div class="head"><img src="img/logo-groupama.png" alt="Groupama logo" width="404" height="320"><div><h2>Groupama</h2>
+    <div class="head"><img src="img/logo-groupama.png" alt="Groupama logo" width="404" height="320"><div><h3 class="name">Groupama</h3>
     <p class="role">Game programmer</p>
     <p class="meta">Fixed-term&nbsp;contract</p></div></div>
     <div class="split even">
@@ -126,9 +127,9 @@
         </dl>
       </div>
       <div class="stack">
-        <article><h3>A lot of UI</h3><p>I built the screens so that they adapt to any screen size, from a phone to a desktop monitor.</p></article>
-        <article><h3>Memory and performance</h3><p>I used the Unity Profiler and the Memory Profiler to find the problems. Then I added object pooling and reduced allocations, so the garbage collector runs less often.</p></article>
-        <article><h3>Game systems</h3><p>Avatar customization, the day cycle, and the selection of candidates.</p></article>
+        <article><h4>A lot of UI</h4><p>I built the screens so that they adapt to any screen size, from a phone to a desktop monitor.</p></article>
+        <article><h4>Memory and performance</h4><p>I used the Unity Profiler and the Memory Profiler to find the problems. Then I added object pooling and reduced allocations, so the garbage collector runs less often.</p></article>
+        <article><h4>Game systems</h4><p>Avatar customization, the day cycle, and the selection of candidates.</p></article>
       </div>
     </div>
   </div>
@@ -136,9 +137,9 @@
 </main>
 
 <!-- ============ MORE GAMES ============ -->
-<section class="white" id="games">
+<section class="pink" id="games">
   <div class="wrap">
-    <h2>More games</h2>
+    <header class="cat"><h2>More games</h2><p>Three other games I worked on in 2025</p></header>
 
     <article class="game" id="into-the-groove">
       <div class="media"><img src="img/itg-cover.jpg" alt="Into the Groove cover art" loading="lazy" width="1200" height="675"></div>
@@ -190,7 +191,7 @@
 <!-- ============ GAME JAMS ============ -->
 <section class="violet" id="jams">
   <div class="wrap">
-    <h2>10+ game jams, two 2nd places</h2>
+    <header class="cat"><h2>Game jams</h2><p>10+ jams, two 2nd places</p></header>
     <div class="jams">
       <article><div class="cover"><img src="img/jam-love.jpg" alt="Love Strike artwork" loading="lazy" width="630" height="500"><span class="trophy"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 2h12v2h4v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 15.9V19h4v3H7v-3h4v-3.1A6 6 0 0 1 6.600 12 5 5 0 0 1 2 7V4h4V2Zm0 4H4v1a3 3 0 0 0 2 2.800V6Zm12 0v3.800A3 3 0 0 0 20 7V6h-2Z"/></svg>2nd place</span></div><h3><a href="https://fei-encelade.itch.io/love-strike">Love Strike</a></h3><p class="role">Only programmer</p>
         <p class="meta">CS&nbsp;Studio&nbsp;jam</p><p>Rhythm game and dating game.</p></article>
@@ -204,10 +205,10 @@
 </section>
 
 <!-- ============ ABOUT ============ -->
-<section class="pink" id="about">
+<section class="white" id="about">
   <div class="wrap split even">
     <div>
-      <h2>About me</h2>
+      <header class="cat"><h2>About</h2></header>
       <p>I have a Bachelor's in Game Programming from IIM Digital School in Paris (2026). I founded Perkaholics Studio in 2023 to make my own games.</p>
       <p>I use Unity, C#, Unreal, C++, Git, Rider, Visual Studio, Blender and Jira. I also use Claude Code for prototypes and as support on professional projects.</p>
       <p>I speak French, and I use English every day (B2). Outside of work, I cook, lift weights and play table tennis in a club.</p>
@@ -218,7 +219,7 @@
 
 <footer id="contact">
   <div class="wrap">
-    <h2>Want to work together?</h2>
+    <header class="cat"><h2>Contact</h2><p>Want to work together?</p></header>
     <p><a class="mail" href="mailto:lemergabriel55@gmail.com">lemergabriel55@gmail.com</a></p>
     <ul class="social">
       <li><a href="mailto:lemergabriel55@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M3 4h18a2 2 0 0 1 1.900 1.400L12 12.700 1.100 5.400A2 2 0 0 1 3 4Zm-2 3.700V18a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V7.700l-10.400 7a1 1 0 0 1-1.200 0L1 7.700Z"/></svg></a></li>
@@ -230,8 +231,13 @@
 <script>
 // The top band starts to follow once it has left the screen, and goes back to normal at the very top
 (()=>{const b=document.querySelector('.band');
-const f=()=>{if(scrollY>b.offsetHeight+60)b.classList.add('follow');else if(scrollY<3)b.classList.remove('follow')};
-addEventListener('scroll',f,{passive:true});f()})();
+// The menu shows the category you are in: the last one whose top has passed 40% of the screen
+const links=[...b.querySelectorAll('a')],cats=links.map(a=>document.querySelector(a.hash));
+const spy=()=>{let n=-1;cats.forEach((c,i)=>{if(scrollY>9&&c.getBoundingClientRect().top<=innerHeight*.4)n=i});
+if(scrollY>9&&scrollY+innerHeight>=document.documentElement.scrollHeight-4)n=cats.length-1;
+links.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+const f=()=>{if(scrollY>b.offsetHeight+60)b.classList.add('follow');else if(scrollY<3)b.classList.remove('follow');spy()};
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
 </script>
 
 <script>
