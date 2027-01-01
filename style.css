@@ -72,8 +72,13 @@ nav a:hover{color:var(--blue);background:rgb(255 255 255/.5)}
 /* Entrance when the page loads: the photo arrives first, the silhouettes catch up */
 .wait .me-in{visibility:hidden}
 .enter .me-in>*{animation:arrive 1.4s cubic-bezier(.3,.6,.2,1) backwards}
-.enter .near{animation-duration:1.75s}
-.enter .far{animation-duration:2.1s}
+.enter .near,.enter .near-drops{animation-duration:1.75s}
+.enter .far,.enter .far-drops{animation-duration:2.1s}
+/* Bubbles that come off the silhouettes during the entrance */
+.drops{position:absolute;inset:0;filter:url(#goo-big)}
+.near-drops{transform:translateX(-5%)}
+.far-drops{transform:translateX(-10%)}
+.drops b{position:absolute;border-radius:50%}
 @keyframes arrive{from{transform:translateX(-112vw) skewX(-8deg)}}
 .lead{font-size:clamp(19px,1.9vw,23px);line-height:1.45}
 .now{font-weight:600}

@@ -36,12 +36,12 @@
       return [(side > 0 ? p.right - 12 : p.left + 12) - g.left, p.top + p.height / 2 - g.top];
     };
     // A trail behind the pill while it moves, then a splash in front when it stops
-    timers = [30, 75, 120, 165, 215, 270].map((t, n) => setTimeout(() => {
+    timers = [50, 135, 225].map((t, n) => setTimeout(() => {
       const [x, y] = spot(-dir);
       bubble(x, y, -dir * rand(16, 44), (n % 2 ? 1 : -1) * rand(3, 20), rand(11, 19));
-    }, t)).concat([340, 365, 390].map((t, n) => setTimeout(() => {
+    }, t)).concat([345, 380].map((t, n) => setTimeout(() => {
       const [x, y] = spot(dir);
-      bubble(x, y, dir * rand(14, 26), (n - 1) * rand(13, 20), rand(9, 14));
+      bubble(x, y, dir * rand(14, 26), (n ? 1 : -1) * rand(10, 18), rand(9, 14));
     }, t)));
     goo.classList.add('wet');
     timers.push(setTimeout(() => goo.classList.remove('wet'), 1450));
