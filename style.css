@@ -60,7 +60,7 @@ nav a:hover{color:var(--blue);background:rgb(255 255 255/.5)}
 .pill.on{opacity:1}
 .pill.slide{transition:transform .5s cubic-bezier(.34,1.35,.5,1),width .5s cubic-bezier(.34,1.35,.5,1),opacity .25s}
 .hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
-.hero-text{padding-block:clamp(32px,6vw,90px);align-self:center}
+.hero-text{padding-block:clamp(32px,6vw,90px) clamp(16px,2vw,28px);align-self:center}
 /* Photo: --size is its width, --right pushes it past the edge of the screen */
 .hero{position:relative}
 .hero-text{position:relative;z-index:1}
