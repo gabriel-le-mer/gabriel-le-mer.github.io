@@ -82,7 +82,7 @@ nav a:hover{color:var(--blue);background:rgb(255 255 255/.5)}
 .drops b{position:absolute;border-radius:50%;background:radial-gradient(closest-side,var(--c) 62%,transparent)}
 @keyframes arrive{from{transform:translateX(-112vw) skewX(-8deg)}}
 .lead{font-size:clamp(19px,1.9vw,23px);line-height:1.45}
-.now{font-weight:600;margin-top:2.2em}
+.now{font-weight:600;margin-top:3.6em}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6em}
 .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;padding:12px 22px;border-radius:99px;transition:background .15s,color .15s}
 .btn:hover{background:var(--blue-dark);color:#fff}
