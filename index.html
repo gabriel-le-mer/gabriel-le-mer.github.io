@@ -9,7 +9,7 @@
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Syne:wght@600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 
@@ -30,6 +30,13 @@
       <p class="btns"><a class="btn" href="#work">See my work</a> <a class="btn alt" href="#contact">Contact me</a></p>
     </div>
     <div class="me"><div class="me-in"><i class="echo far"></i><i class="echo near"></i><img src="img/portrait.webp?v=3" alt="Gabriel Le Mer in profile" width="1934" height="1528"></div></div>
+    <script>
+    // Entrance: once the photo is ready and the page is on screen, it slides in from the left. Only when the page loads
+    (async()=>{const m=document.querySelector('.me');m.classList.add('wait');
+    try{await m.querySelector('img').decode()}catch{}
+    if(document.hidden)await new Promise(r=>document.addEventListener('visibilitychange',r,{once:true}));
+    m.classList.replace('wait','enter')})();
+    </script>
   </div>
 </header>
 
