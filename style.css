@@ -70,7 +70,8 @@ nav a:hover{color:var(--blue);background:rgb(255 255 255/.5)}
 /* The two silhouettes are images with the gradient already painted in (fast to move) */
 .me .far,.me .near{position:absolute;inset:0;height:100%}
 .near{transform:translateX(-5%)}
-.far{transform:translateX(-10%)}
+.far{transform:translateX(-10.5%)}
+.me .far{top:auto;height:auto} /* softer, with bubbles along its back: a bit taller than the photo */
 /* Entrance when the page loads: the photo arrives first, the silhouettes catch up */
 .wait .me-in{visibility:hidden}
 .enter .me-in>*{animation:arrive 1.4s cubic-bezier(.3,.6,.2,1) backwards}
@@ -79,8 +80,9 @@ nav a:hover{color:var(--blue);background:rgb(255 255 255/.5)}
 /* Bubbles that come off the silhouettes during the entrance */
 .drops{position:absolute;inset:0}
 .near-drops{transform:translateX(-5%)}
-.far-drops{transform:translateX(-10%)}
-.drops b{position:absolute;border-radius:50%}
+.far-drops{transform:translateX(-10.5%)}
+.drops b{position:absolute;border-radius:50%;background:var(--c)}
+.far-drops b{background:radial-gradient(closest-side,var(--c) 62%,transparent)}
 @keyframes arrive{from{transform:translateX(-112vw) skewX(-8deg)}}
 .lead{font-size:clamp(19px,1.9vw,23px);line-height:1.45}
 .now{font-weight:600}
@@ -192,7 +194,6 @@ iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 .jams{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 24px}
 @media(min-width:801px){.jams article{grid-column:span 2}.jams article:nth-child(4):nth-last-child(2){grid-column:2/span 2}}
 .jams img,.jams video{width:100%;aspect-ratio:5/4;object-fit:cover;margin-bottom:16px;border-radius:var(--r)}
-.jams .fit{object-fit:contain;background:var(--pink);padding:20px}
 .jams p{margin:0}
 .jams .tech{margin:10px 0}
 .jams .tech li{background:var(--white)}
