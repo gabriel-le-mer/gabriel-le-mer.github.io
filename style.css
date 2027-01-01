@@ -183,6 +183,8 @@ iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 .pink .clips{background:var(--white)}
 .clips video,.clips img{height:clamp(150px,26vw,330px);width:auto;border-radius:8px;object-fit:contain}
 .clips img{object-fit:cover}
+/* Three clips on one line: same height, nothing cropped */
+@media(min-width:521px){.clips.row>*{flex:1.77 1 0;min-width:0;height:auto}.clips.row>img{flex-grow:1.845}.clips.row>.tall{flex-grow:.458}}
 .clips.pair>*{width:calc(50% - 7px);height:auto;aspect-ratio:16/9;object-fit:cover}
 
 .jams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
