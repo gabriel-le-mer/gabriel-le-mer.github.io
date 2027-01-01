@@ -27,7 +27,7 @@ nav a:hover{color:var(--blue)}
 .hero{position:relative}
 .hero-text{position:relative;z-index:1}
 .me{--size:min(67vw,960px);--right:max(-6vw,-84px)}
-.me img{position:absolute;right:max(var(--right),(100vw - 2000px)/2);bottom:0;width:var(--size);max-width:none;height:auto;border-radius:0;transform:translateY(22%);--gap:calc(var(--size)*-.093);filter:drop-shadow(var(--gap) 0 0 var(--echo1)) drop-shadow(var(--gap) 0 0 var(--echo2))}
+.me img{position:absolute;right:max(var(--right),(100vw - 2000px)/2);bottom:0;width:var(--size);max-width:none;height:auto;border-radius:0;transform:translateY(22%);--gap:calc(var(--size)*-.05);filter:drop-shadow(var(--gap) 0 0 var(--echo1)) drop-shadow(var(--gap) 0 0 var(--echo2))}
 .lead{font-size:clamp(19px,1.9vw,23px);line-height:1.45}
 .now{font-weight:600}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6em}
