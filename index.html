@@ -17,7 +17,7 @@
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=52">
+<link rel="stylesheet" href="style.css?v=53">
 </head>
 <body>
 <!-- Icons for the tools, used in each project -->
@@ -57,39 +57,35 @@
     if(document.hidden)await new Promise(r=>document.addEventListener('visibilitychange',r,{once:true}));
     if(!calm)bubbles(m,1);
     m.classList.replace('wait','enter')})();
-    // Bubbles that keep coming off the back of the two silhouettes. Each layer moves exactly like its silhouette.
+    // Bubbles that keep coming off the back of the far silhouette, and move exactly like it.
     // They start inside it, in the same color, so they look like liquid before they let go
     function bubbles(me,entrance){
       const box=me.querySelector('.me-in'),rand=(a,b)=>a+Math.random()*(b-a),running=new Set();let seen=true;
-      // The back of the silhouette: [left edge in %, height in %, far color, near color]
-      const edge=[[51,15,'#cdc1ff','#a89cff'],[50.6,21,'#cfc2ff','#ab9eff'],[46.6,33,'#d3c5ff','#b2a5ff'],[42.5,42,'#d5c7ff','#b7a9ff'],[42.2,49,'#d8caff','#bdafff'],
-        [32.8,55,'#dcccff','#c4b4ff'],[30.5,59,'#deceff','#c8b8ff'],[27.8,63,'#e1cfff','#ccbcff'],[19.3,67,'#e3d1ff','#d0c0ff'],[14.6,71,'#e6d2ff','#d5c3ff']];
-      const busy=[new Set(),new Set()];
-      // layer, how many bubbles at the same time
-      [['far',5],['near',4]].forEach(([name,count],L)=>{
-        const layer=document.createElement('i');layer.className='drops '+name+'-drops';
-        box.querySelector('.'+name).after(layer);
-        for(let n=0;n<count;n++){
-          const b=document.createElement('b');layer.append(b);
-          const go=first=>{
-            const free=edge.filter((_,i)=>!busy[L].has(i)),spot=free[Math.random()*free.length|0],id=edge.indexOf(spot);busy[L].add(id);
-            const w=box.offsetWidth,size=Math.max(11,w*rand(.017,.036)),away=-size*rand(2.2,3.8),up=-size*rand(.2,1.9),[x,y]=spot;
-            b.style.cssText=`width:${size}px;height:${size}px;left:${w*x/100+size*.2}px;top:${box.offsetHeight*y/100-size/2}px;--c:${spot[2+L]}`;
-            const fast=first&&entrance;
-            const a=b.animate([
-              {transform:'scale(.4)'},
-              {transform:`translate(${away*.3}px,${up*.1}px) scale(1.7,.75)`,offset:.2},
-              {transform:`translate(${away*.62}px,${up*.35}px) scale(.86,1.16)`,offset:.42},
-              {transform:`translate(${away*.84}px,${up*.62}px) scale(1.07,.94)`,offset:.64},
-              {transform:`translate(${away*.96}px,${up*.86}px) scale(.97,1.03)`,offset:.84},
-              {transform:`translate(${away}px,${up}px) scale(0)`}],
-              {duration:fast?rand(1300,1700):rand(4200,6400),delay:fast?520+n*130+rand(0,120):first?n*900+rand(0,500):rand(0,700),easing:fast?'ease-out':'cubic-bezier(.35,.45,.6,.9)',fill:'both'});
-            running.add(a);if(!seen)a.pause();
-            a.onfinish=()=>{running.delete(a);a.cancel();busy[L].delete(id);go(false)};
-          };
-          go(true);
-        }
-      });
+      // The back of the silhouette: [left edge in %, height in %, color]
+      const edge=[[51,15,'#cdc1ff'],[50.6,21,'#cfc2ff'],[46.6,33,'#d3c5ff'],[42.5,42,'#d5c7ff'],[42.2,49,'#d8caff'],
+        [32.8,55,'#dcccff'],[30.5,59,'#deceff'],[27.8,63,'#e1cfff'],[19.3,67,'#e3d1ff'],[14.6,71,'#e6d2ff']];
+      const busy=new Set(),layer=document.createElement('i');layer.className='drops';
+      box.querySelector('.far').after(layer);
+      for(let n=0;n<5;n++){ // five bubbles at the same time
+        const b=document.createElement('b');layer.append(b);
+        const go=first=>{
+          const free=edge.filter((_,i)=>!busy.has(i)),spot=free[Math.random()*free.length|0],id=edge.indexOf(spot);busy.add(id);
+          const w=box.offsetWidth,size=Math.max(11,w*rand(.017,.036)),away=-size*rand(2.2,3.8),up=-size*rand(.2,1.9),[x,y]=spot;
+          b.style.cssText=`width:${size}px;height:${size}px;left:${w*x/100+size*.2}px;top:${box.offsetHeight*y/100-size/2}px;--c:${spot[2]}`;
+          const fast=first&&entrance;
+          const a=b.animate([
+            {transform:'scale(.4)'},
+            {transform:`translate(${away*.3}px,${up*.1}px) scale(1.7,.75)`,offset:.2},
+            {transform:`translate(${away*.62}px,${up*.35}px) scale(.86,1.16)`,offset:.42},
+            {transform:`translate(${away*.84}px,${up*.62}px) scale(1.07,.94)`,offset:.64},
+            {transform:`translate(${away*.96}px,${up*.86}px) scale(.97,1.03)`,offset:.84},
+            {transform:`translate(${away}px,${up}px) scale(0)`}],
+            {duration:fast?rand(1300,1700):rand(4200,6400),delay:fast?520+n*130+rand(0,120):first?n*900+rand(0,500):rand(0,700),easing:fast?'ease-out':'cubic-bezier(.35,.45,.6,.9)',fill:'both'});
+          running.add(a);if(!seen)a.pause();
+          a.onfinish=()=>{running.delete(a);a.cancel();busy.delete(id);go(false)};
+        };
+        go(true);
+      }
       // Nothing moves while the photo is off screen
       new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;running.forEach(a=>seen?a.play():a.pause())}).observe(box);
     }
