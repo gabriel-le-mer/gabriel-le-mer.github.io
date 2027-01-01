@@ -48,7 +48,7 @@ section,footer{padding:clamp(48px,7vw,96px) max(5vw,16px)}
 @keyframes drop{from{transform:translateY(-100%)}}
 /* Menu: the two pages on the left, the sections of the current page on the right */
 nav{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:0 24px;padding-block:8px}
-nav div{display:flex;gap:0 4px}
+nav div{display:flex;gap:0 4px}nav .pages{column-gap:18px}
 nav a{white-space:nowrap;color:var(--ink);font-weight:600;text-decoration:none;padding:6px 14px;margin-block:4px;border-radius:99px;transition:background .2s,color .2s}
 .pages a:first-child{margin-left:-14px}.here a:last-child{margin-right:-14px}
 nav a:hover{color:var(--blue);background:rgb(255 255 255/.5)}
