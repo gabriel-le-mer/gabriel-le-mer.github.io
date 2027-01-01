@@ -172,7 +172,7 @@ if (skills && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const step = () => {
     let wait;
     if (erasing) {
-      shown--; wait = 45;
+      shown--; wait = 39;
       if (!shown) { erasing = false; word = (word + 1) % words.length; wait = 350; }
     } else if (shown < words[word].length) {
       shown++; wait = 75 + Math.random() * 60;
