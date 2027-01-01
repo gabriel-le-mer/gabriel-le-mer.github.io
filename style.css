@@ -210,7 +210,7 @@ iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 footer{background:var(--blue);color:#fff}
 footer a,footer a:hover{color:#fff}
 .mail{font:600 clamp(19px,3.4vw,38px) Syne,sans-serif;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
-.social{list-style:none;display:flex;gap:16px;margin:28px 0 0;padding:0}
+.social{list-style:none;display:flex;gap:min(16px,3vw);margin:28px 0 0;padding:0}
 .social a{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--white);color:var(--blue);transition:transform .15s}
 .social a:hover{color:var(--blue);background:var(--violet);transform:translateY(-3px)}
 footer a:focus-visible{outline-color:var(--white)}
