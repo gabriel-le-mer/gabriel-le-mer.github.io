@@ -9,7 +9,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:40px}html.smooth{scroll-behavior:smooth}
 body{margin:0;background:var(--white);color:var(--ink);color-scheme:light;font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:Syne,Inter,sans-serif;line-height:1.08;margin:0 0 .4em;font-variant-numeric:lining-nums;text-wrap:balance}
+h1,h2,h3,h4{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0 0 .4em;font-variant-numeric:lining-nums;text-wrap:balance}
 h1{font-size:clamp(38px,5.6vw,70px);font-weight:700}
 /* h2 = category, .name = project in Work, h3 = other games, h4 = what I coded */
 h2{font-size:clamp(40px,6vw,74px);font-weight:700;line-height:1}
@@ -149,7 +149,7 @@ section:has(>.banner){padding-top:0}
 .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .thumbs a{color:var(--ink);text-decoration:none}
 .thumbs img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:12px}
-.thumbs b{display:block;font:700 20px/1.2 Syne,sans-serif}
+.thumbs b{display:block;font:700 20px/1.2 Outfit,sans-serif}
 .thumbs a:hover b{color:var(--blue)}
 .thumbs span{color:var(--soft);font-size:15px}
 .all{max-width:none;text-align:center;margin:clamp(36px,4.5vw,60px) 0 0}
@@ -166,7 +166,7 @@ dt{font-size:14px;color:var(--soft)}dd{margin:0;font-weight:600}
 .video:hover span{background:var(--blue-dark)}
 iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 .figs{list-style:none;margin:clamp(28px,4vw,52px) 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;color:var(--soft)}
-.figs b{display:block;font:700 clamp(36px,5vw,64px)/1 Syne,sans-serif;font-variant-numeric:lining-nums;color:var(--deep)}
+.figs b{display:block;font:700 clamp(36px,5vw,64px)/1 Outfit,sans-serif;font-variant-numeric:lining-nums;color:var(--deep)}
 .coded{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
 .coded.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(32px,4vw,56px)}
 .coded.four{margin-top:clamp(32px,4vw,56px)}
@@ -207,14 +207,14 @@ iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 .cover{position:relative}
 .trophy{position:absolute;bottom:14px;left:14px;display:flex;align-items:center;gap:8px;background:var(--coral);color:var(--ink);font-weight:600;padding:8px 16px 8px 12px;border-radius:99px}
 .more{max-width:none;text-align:center;margin:clamp(32px,4vw,52px) 0 0}
-.more a{display:inline-flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);font:700 24px/1.1 Syne,sans-serif;text-decoration:none}
+.more a{display:inline-flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);font:700 24px/1.1 Outfit,sans-serif;text-decoration:none}
 .more img{border-radius:0}
 .more a:hover{color:var(--blue)}
 #about img{width:100%;height:auto}
 
 footer{background:var(--blue);color:#fff}
 footer a,footer a:hover{color:#fff}
-.mail{font:600 clamp(19px,3.4vw,38px) Syne,sans-serif;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+.mail{font:600 clamp(19px,3.4vw,38px) Outfit,sans-serif;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
 .social{list-style:none;display:flex;gap:min(16px,3vw);margin:28px 0 0;padding:0}
 .social a{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--white);color:var(--blue)}
 .social a:hover{color:var(--blue);background:var(--violet)}
@@ -280,4 +280,4 @@ h2::after,.top h1::after{width:.15em;height:.15em;right:.55em;bottom:-.17em;box-
 @keyframes bob{from{transform:translate(-.03em,.03em)}to{transform:translate(.03em,-.05em)}}
 @media(prefers-reduced-motion:reduce){h2::before,h2::after,.top h1::before,.top h1::after{animation:none}}
 /* Phones: each big title fits on one line, so its shape stays tight */
-@media(max-width:520px){h2,.top h1{font-size:min(8.6vw,40px);max-width:calc(100% + .36em)}.top h1{font-size:min(8.4vw,40px)}}
+@media(max-width:520px){h2,.top h1{font-size:min(10vw,40px);max-width:calc(100% + .36em)}}
