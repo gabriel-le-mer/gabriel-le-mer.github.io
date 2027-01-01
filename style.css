@@ -45,7 +45,13 @@ nav a{white-space:nowrap;color:var(--ink);font-weight:600;text-decoration:none;p
 nav a:hover{color:var(--blue);background:rgb(255 255 255/.5)}
 /* The page you are on, then the section you are in */
 .pages a[aria-current]{color:#fff;background:var(--ink)}
-.here a[aria-current]{color:var(--blue);background:var(--white)}
+.here{position:relative}
+.here a{position:relative;z-index:1;transition:background .2s,color .3s}
+.here a[aria-current]{color:#fff;background:none}
+/* The blue pill that slides from one section to the next */
+.pill{position:absolute;border-radius:99px;background:var(--blue);opacity:0;transition:opacity .25s}
+.pill.on{opacity:1}
+.pill.slide{transition:left .5s cubic-bezier(.34,1.35,.5,1),width .5s cubic-bezier(.34,1.35,.5,1),opacity .25s}
 .hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
 .hero-text{padding-block:clamp(32px,6vw,90px);align-self:center}
 /* Photo: --size is its width, --right pushes it past the edge of the screen */
@@ -91,7 +97,12 @@ nav a:hover{color:var(--blue);background:rgb(255 255 255/.5)}
 /* Projects of a category share its background, with a line between them */
 .project{padding-block:clamp(40px,5vw,72px)}
 .project+.project,.project+.game{border-top:2px solid var(--violet)}
-.cat+.project{padding-top:0}.project:last-child{padding-bottom:0}
+.project:first-child,.game:first-child{padding-top:0}.project:last-child{padding-bottom:0}
+/* Full-width banner at the start of each category */
+section:has(>.banner){padding-top:0}
+.banner{background:var(--deep);color:#fff;margin:0 calc(-1*max(5vw,16px)) clamp(36px,4.5vw,64px);padding:clamp(40px,5vw,68px) max(5vw,16px) clamp(28px,3.4vw,46px)}
+.banner h2{margin-bottom:.15em}
+.banner p{font-size:clamp(18px,1.8vw,22px);margin:0}
 /* Top of the Games & Projects page */
 .top{padding:clamp(36px,5vw,72px) max(5vw,16px)}
 .top h1{font-size:clamp(42px,7.6vw,92px);line-height:1}.top .lead{margin:0}
@@ -145,6 +156,7 @@ iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 .game:last-child{padding-bottom:0}.cat+.game{padding-top:0}
 .media img{width:100%;height:auto}
 .clips{grid-column:1/-1;display:flex;gap:14px;justify-content:center;background:var(--pink);border-radius:var(--r);padding:14px}
+.pink .clips{background:var(--white)}
 .clips video,.clips img{height:clamp(150px,26vw,330px);width:auto;border-radius:8px;object-fit:contain}
 .clips img{object-fit:cover}
 .clips.pair>*{width:calc(50% - 7px);height:auto;aspect-ratio:16/9;object-fit:cover}
@@ -203,4 +215,4 @@ footer a:focus-visible{outline-color:var(--white)}
 }
 /* Soft fade between the two pages */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
-@media(prefers-reduced-motion:reduce){html.smooth{scroll-behavior:auto}.band.follow{animation:none}.enter .me-in>*{animation:none}}
+@media(prefers-reduced-motion:reduce){html.smooth{scroll-behavior:auto}.band.follow{animation:none}.pill.slide{transition:none}.enter .me-in>*{animation:none}}
