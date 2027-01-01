@@ -265,3 +265,16 @@ footer a:focus-visible{outline-color:var(--white)}
   .btn:active,nav a:active,.social a:active,.video:active span,.thumbs a:active,.jams article:active{transform:scale(.985);transition-duration:.08s}
 }
 .mail:hover{text-underline-offset:.24em}
+/* Big titles: a soft rounded shape behind the words, with a few tiny bubbles coming off its corners */
+h2,.top h1{--tint:var(--pink);position:relative;isolation:isolate;width:fit-content;max-width:100%;background:var(--tint);border-radius:.42em;padding:.16em .36em .22em;margin-left:-.36em}
+.pink h2,.top h1{--tint:#f5dffb}
+.banner h2{--tint:#675cca}
+footer h2{--tint:#2c22de}
+.cat h2,.banner h2{margin-bottom:.28em}
+h2::before,h2::after,.top h1::before,.top h1::after{content:"";position:absolute;z-index:-1;border-radius:50%;background:var(--tint);animation:bob 7s ease-in-out infinite alternate}
+h2::before,.top h1::before{width:.2em;height:.2em;right:-.2em;top:-.02em;box-shadow:.17em -.15em 0 -.045em var(--tint),-.3em -.12em 0 -.06em var(--tint)}
+h2::after,.top h1::after{width:.15em;height:.15em;right:.55em;bottom:-.17em;box-shadow:.24em .06em 0 -.035em var(--tint);animation-delay:-3.5s}
+@keyframes bob{from{transform:translate(-.03em,.03em)}to{transform:translate(.03em,-.05em)}}
+@media(prefers-reduced-motion:reduce){h2::before,h2::after,.top h1::before,.top h1::after{animation:none}}
+/* Phones: each big title fits on one line, so its shape stays tight */
+@media(max-width:520px){h2,.top h1{font-size:min(8.6vw,40px);max-width:calc(100% + .36em)}.top h1{font-size:min(8.4vw,40px)}}
