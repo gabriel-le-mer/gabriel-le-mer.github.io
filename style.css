@@ -290,3 +290,8 @@ section:has(>.banner){position:relative}
 @media(max-width:800px){.rail{--w:6px}.rail>div::before{width:2px;left:calc(50% - 1px)}}
 /* Phones and tablets: the tiny bubbles around the titles stay still */
 @media(hover:none) and (pointer:coarse){h2::before,h2::after,.top h1::before,.top h1::after{animation:none}}
+/* Text cursor after the name, as if more was about to be typed */
+.typing{white-space:nowrap}
+.typing i{display:inline-block;width:.065em;height:.76em;margin-left:.1em;vertical-align:-.03em;border-radius:1px;background:currentColor;animation:caret 1.1s step-end infinite}
+@keyframes caret{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none}}
