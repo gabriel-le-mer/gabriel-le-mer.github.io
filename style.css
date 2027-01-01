@@ -28,7 +28,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .wrap{max-width:1240px;margin:auto}
 section,footer{padding:clamp(48px,7vw,96px) max(5vw,16px)}
 /* One background color per category */
-.white{background:var(--white)}.pink{background:var(--pink)}.violet{background:var(--violet)}
+.white{--bg:var(--white)}.pink{--bg:var(--pink)}.violet{--bg:var(--violet)}.white,.pink,.violet{background:var(--bg)}
 
 .hero{background:var(--pink);padding:0 max(5vw,16px);overflow:clip}
 /* Top band behind the menu: change its color here */
@@ -114,7 +114,8 @@ nav a:hover{color:var(--blue);background:rgb(255 255 255/.5)}
 .project:first-child,.game:first-child{scroll-margin-top:48px}
 /* Full-width banner at the start of each category */
 section:has(>.banner){padding-top:0}
-.banner{background:var(--deep);color:#fff;margin:0 calc(-1*max(5vw,16px)) clamp(36px,4.5vw,64px);padding:clamp(40px,5vw,68px) max(5vw,16px) clamp(28px,3.4vw,46px)}
+/* Sharp edge at the top, then the color melts into the category below. --melt = height of the fade */
+.banner{--melt:clamp(90px,11vw,160px);background:linear-gradient(in oklab,var(--deep) calc(100% - var(--melt)),var(--bg));color:#fff;margin:0 calc(-1*max(5vw,16px)) clamp(12px,1.5vw,24px);padding:clamp(40px,5vw,68px) max(5vw,16px) calc(var(--melt) + 6px)}
 .banner{position:relative;overflow:hidden}
 .banner .wrap{position:relative}
 /* Slow bubbles in the banner: change .28 to make them more or less visible */
@@ -187,8 +188,9 @@ iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 @media(min-width:521px){.clips.row>*{flex:1.77 1 0;min-width:0;height:auto}.clips.row>img{flex-grow:1.845}.clips.row>.tall{flex-grow:.458}}
 .clips.pair>*{width:calc(50% - 7px);height:auto;aspect-ratio:16/9;object-fit:cover}
 
-.jams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
-@media(max-width:1100px){.jams{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Three per line, and the last two are centered */
+.jams{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 24px}
+@media(min-width:801px){.jams article{grid-column:span 2}.jams article:nth-child(4):nth-last-child(2){grid-column:2/span 2}}
 .jams img,.jams video{width:100%;aspect-ratio:5/4;object-fit:cover;margin-bottom:16px;border-radius:var(--r)}
 .jams .fit{object-fit:contain;background:var(--pink);padding:20px}
 .jams p{margin:0}
