@@ -1,4 +1,5 @@
 // Shared by the two pages
+const touch = matchMedia('(hover: none) and (pointer: coarse)').matches; // phone or tablet: no bubble effects
 // Runs fn(true) when an element comes near the screen and fn(false) when it leaves, so nothing moves for free
 function whenVisible(el, fn, margin = '0px') {
   new IntersectionObserver(e => fn(e[e.length - 1].isIntersecting), { rootMargin: margin }).observe(el);
@@ -55,7 +56,7 @@ function whenVisible(el, fn, margin = '0px') {
     const a = links[i];
     const slides = pill.classList.contains('on'); // no slide when it first appears
     pill.classList.toggle('slide', slides);
-    if (slides && i !== last && !calm.matches) bubbles(Math.sign(i - last));
+    if (slides && i !== last && !calm.matches && !touch) bubbles(Math.sign(i - last));
     last = i;
     pill.style.cssText = `transform:translate(${a.offsetLeft - goo.offsetLeft}px,${a.offsetTop - goo.offsetTop}px);width:${a.offsetWidth}px;height:${a.offsetHeight}px`;
     pill.classList.add('on');
@@ -90,8 +91,9 @@ function whenVisible(el, fn, margin = '0px') {
   document.fonts?.ready.then(place);
   update();
 }
+// Phones and tablets (touch screens) get no bubbles, so the page stays light
 // Small bubbles that rise slowly in the big category banners, mostly on the right so the title stays clear
-document.querySelectorAll('.banner').forEach((banner, n) => {
+if (!touch) document.querySelectorAll('.banner').forEach((banner, n) => {
   // [position in %, size in px, seconds to cross the banner]
   const list = [[38, 9, 19], [52, 16, 25], [61, 8, 17], [70, 24, 30], [79, 12, 21], [87, 18, 27], [95, 10, 18]];
   const box = document.createElement('div');
@@ -125,3 +127,30 @@ document.querySelectorAll('video[data-play]').forEach(v => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.preload = 'metadata'; v.controls = true; return; }
   whenVisible(v, on => on ? v.play().catch(() => {}) : v.pause(), '200px');
 });
+
+// Games & Projects: a thin line on the right of each category. Its bubble goes down as you read, from the start to the end of the category
+const rails = [...document.querySelectorAll('section:has(> .banner)')].map(section => {
+  const rail = document.createElement('div');
+  rail.className = 'rail';
+  rail.setAttribute('aria-hidden', 'true');
+  rail.innerHTML = '<div><i></i><b></b></div>';
+  section.append(rail);
+  const r = { section, rail, near: false };
+  whenVisible(section, on => { r.near = on; drawRails(); });
+  return r;
+});
+function drawRails() {
+  for (const { section, rail, near } of rails) {
+    if (!near) continue;
+    const box = section.getBoundingClientRect();
+    const start = document.querySelector('.band').offsetHeight; // the menu covers the top of the screen
+    const done = (start - box.top) / (box.height - innerHeight + start);
+    rail.style.setProperty('--done', Math.min(1, Math.max(0, done)).toFixed(4));
+  }
+}
+if (rails.length) {
+  let waiting = false;
+  const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(() => { waiting = false; drawRails(); }); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+}

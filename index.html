@@ -17,7 +17,7 @@
 <link rel="icon" href="img/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=47">
 </head>
 <body>
 <!-- Icons for the tools, used in each project -->
@@ -49,7 +49,7 @@
     <script>
     // Entrance: once the photo is ready and the page is on screen, it slides in from the left. Only when the page loads
     (async()=>{
-    const m=document.querySelector('.me'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const m=document.querySelector('.me'),calm=matchMedia('(prefers-reduced-motion: reduce), (hover: none) and (pointer: coarse)').matches; // no bubbles on phones, to keep them fast
     const back=document.referrer.startsWith(location.origin)&&performance.getEntriesByType('navigation')[0]?.type!=='reload';
     if(back){if(!calm)bubbles(m,0);return} // coming back from the other page: no need to slide in again
     m.classList.add('wait');
@@ -179,6 +179,6 @@
     </ul>
   </div>
 </footer>
-<script src="site.js?v=6"></script>
+<script src="site.js?v=7"></script>
 </body>
 </html>
