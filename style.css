@@ -7,8 +7,8 @@
   --coral:#ff8a5b;                               /* small warm touch, never for text on white */
   --r:14px;
   /* The 6 text sizes of the site (on a phone: 38, 28, 28, 20, 17, 15). Always use one of these */
-  --title:min(70px,max(5.6vw,min(38px,10vw)));   /* page and category titles */
-  --number:min(60px,max(5vw,min(28px,7.2vw)));   /* big numbers */
+  --title:min(60px,max(4.8vw,min(38px,10vw)));   /* page and category titles */
+  --number:min(50px,max(4.2vw,min(28px,7.2vw)));   /* big numbers */
   --name:clamp(28px,3.4vw,40px);                 /* main projects */
   --sub:clamp(20px,1.8vw,23px);                  /* small titles, intro lines, email */
   --text:17px;                                   /* text, menu, buttons */
