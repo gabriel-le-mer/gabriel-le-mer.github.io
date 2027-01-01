@@ -142,8 +142,7 @@ section:has(>.banner){padding-top:0}
 .cards .btns{margin:auto 0 0;padding-top:8px}
 .also{margin:clamp(36px,4.5vw,60px) 0 18px}
 .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.thumbs a{color:var(--ink);text-decoration:none;transition:transform .15s}
-.thumbs a:hover{transform:translateY(-4px)}
+.thumbs a{color:var(--ink);text-decoration:none}
 .thumbs img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:12px}
 .thumbs b{display:block;font:700 20px/1.2 Syne,sans-serif}
 .thumbs a:hover b{color:var(--blue)}
@@ -193,8 +192,7 @@ iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 .jams .tech li{background:var(--white)}
 .jams .meta+p{margin-top:.5em}
 /* The whole card is clickable */
-.jams article{position:relative;transition:transform .15s}
-.jams article:hover{transform:translateY(-4px)}
+.jams article{position:relative}
 .jams h3 a{color:inherit;text-decoration:none}
 .jams h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
 .jams article:hover h3 a{color:var(--blue)}
@@ -203,16 +201,16 @@ iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 .trophy{position:absolute;bottom:14px;left:14px;display:flex;align-items:center;gap:8px;background:var(--coral);color:var(--ink);font-weight:600;padding:8px 16px 8px 12px;border-radius:99px}
 .more{max-width:none;text-align:center;margin:clamp(32px,4vw,52px) 0 0}
 .more a{display:inline-flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);font:700 24px/1.1 Syne,sans-serif;text-decoration:none}
-.more img{border-radius:0;transition:transform .15s}
-.more a:hover{color:var(--blue)}.more a:hover img{transform:scale(1.08)}
+.more img{border-radius:0}
+.more a:hover{color:var(--blue)}
 #about img{width:100%;height:auto}
 
 footer{background:var(--blue);color:#fff}
 footer a,footer a:hover{color:#fff}
 .mail{font:600 clamp(19px,3.4vw,38px) Syne,sans-serif;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
 .social{list-style:none;display:flex;gap:min(16px,3vw);margin:28px 0 0;padding:0}
-.social a{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--white);color:var(--blue);transition:transform .15s}
-.social a:hover{color:var(--blue);background:var(--violet);transform:translateY(-3px)}
+.social a{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--white);color:var(--blue)}
+.social a:hover{color:var(--blue);background:var(--violet)}
 footer a:focus-visible{outline-color:var(--white)}
 
 @media(max-width:800px){
@@ -251,3 +249,15 @@ footer a:focus-visible{outline-color:var(--white)}
 .resume{display:flex;flex-wrap:wrap;gap:10px}
 .resume .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .resume .btn.alt:hover{background:#fff;color:var(--blue)}
+/* Hover: everything you can click grows a little, and goes back down when pressed */
+.btn,nav a,.here a,.social a,.video span,.video img,.thumbs a,.jams article,.more img,.store svg,.store img{transition:transform .25s cubic-bezier(.3,.7,.3,1),background .2s,color .2s,box-shadow .2s}
+.mail{text-underline-offset:.16em;transition:text-underline-offset .2s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .btn:hover,nav a:hover,.video:hover span{transform:scale(1.035)}
+  .social a:hover,.more a:hover img{transform:scale(1.06)}
+  .thumbs a:hover,.jams article:hover{transform:scale(1.02)}
+  .video:hover img{transform:scale(1.01)}
+  .store:hover svg,.store:hover img{transform:rotate(-8deg) scale(1.08)}
+  .btn:active,nav a:active,.social a:active,.video:active span,.thumbs a:active,.jams article:active{transform:scale(.985);transition-duration:.08s}
+}
+.mail:hover{text-underline-offset:.24em}
