@@ -217,7 +217,7 @@ iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 
 footer{background:var(--blue);color:#fff}
 footer a,footer a:hover{color:#fff}
-.mail{font:600 clamp(19px,3.4vw,38px) Outfit,sans-serif;overflow-wrap:anywhere;font-variant-numeric:lining-nums}
+.mail{font-weight:600;overflow-wrap:anywhere}
 .social{list-style:none;display:flex;gap:min(16px,3vw);margin:28px 0 0;padding:0}
 .social a{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--white);color:var(--blue)}
 .social a:hover{color:var(--blue);background:var(--violet)}
