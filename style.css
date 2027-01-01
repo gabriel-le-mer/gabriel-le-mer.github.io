@@ -245,8 +245,6 @@ footer a:focus-visible{outline-color:var(--white)}
 
 /* Long name: on phones the logo goes above it */
 @media (max-width:600px){.head.long{flex-direction:column;align-items:flex-start;gap:14px}.head.long img{height:64px;width:auto}}
-/* Two figures instead of three */
-.figs.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* On a phone, the trailer button goes under the picture, so it does not hide the title */
 @media(max-width:600px){.video span,.video.right span{position:static;display:block;width:fit-content;margin-top:12px}}
 /* Resume button on the blue footer */
