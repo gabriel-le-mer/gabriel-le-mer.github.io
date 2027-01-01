@@ -154,3 +154,41 @@ if (rails.length) {
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
 }
+// Home: types then erases what I work on, one word after the other. The rest of the sentence moves with it.
+// Stays as a plain list when the visitor asked for less motion
+const skills = document.querySelector('.skills');
+if (skills && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const words = [...skills.querySelectorAll('b')].map(b => b.textContent.replace(' ', '\u00a0'));
+  skills.innerHTML = `<span class="sr">${skills.textContent}</span><span class="typing" aria-hidden="true"><b></b><i></i></span>`;
+  const typed = skills.querySelector('b'), cursor = skills.querySelector('.typing'), line = skills.closest('p');
+  let word = 0, shown = words[0].length, erasing = false, timer, seen = false;
+  const draw = () => { typed.textContent = words[word].slice(0, shown); };
+  // Keeps the room of the longest version, so the buttons below never move
+  const reserve = () => {
+    line.style.minHeight = '';
+    line.style.minHeight = Math.max(...words.map(w => { typed.textContent = w; return line.offsetHeight; })) + 'px';
+    draw();
+  };
+  const step = () => {
+    let wait;
+    if (erasing) {
+      shown--; wait = 45;
+      if (!shown) { erasing = false; word = (word + 1) % words.length; wait = 350; }
+    } else if (shown < words[word].length) {
+      shown++; wait = 75 + Math.random() * 60;
+      if (shown === words[word].length) wait = 1900;
+    } else { erasing = true; wait = 0; }
+    draw();
+    cursor.classList.toggle('busy', wait < 300);
+    timer = setTimeout(step, wait);
+  };
+  reserve();
+  document.fonts.ready.then(reserve);
+  addEventListener('resize', reserve);
+  whenVisible(line, v => {
+    if (v === seen) return;
+    seen = v;
+    clearTimeout(timer);
+    if (v) timer = setTimeout(step, 2200);
+  });
+}
