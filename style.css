@@ -306,12 +306,12 @@ section:has(>.banner){position:relative}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Moving line under the photo: the text fills the band and goes from right to left */
 .ticker{background:var(--deep);color:#fff;overflow:hidden}
-.ticker p{display:flex;width:max-content;max-width:none;margin:0;font:700 var(--title)/1.3 Outfit,sans-serif;white-space:nowrap}
+.ticker p{display:flex;width:max-content;max-width:none;margin:0;padding:.05em 0 .13em;font:700 calc(var(--title)*1.12)/.82 Outfit,sans-serif;white-space:nowrap}
 .ticker span{flex:none}
-.ticker span::after{content:"";display:inline-block;width:.2em;height:.2em;margin:0 .55em .2em;border-radius:50%;background:var(--coral)}
-.ticker.on p{animation:ticker 42s linear infinite}
+.ticker span::after{content:"";display:inline-block;width:.2em;height:.2em;margin:0 .55em .2em;border-radius:50%;background:#fff}
+.ticker.on p{animation:ticker 47s linear infinite}
 .ticker:hover p,.ticker.off p{animation-play-state:paused}
 @keyframes ticker{to{transform:translateX(-50%)}}
 /* Less motion asked: one still sentence */
-.ticker.still p{display:block;width:auto;padding:.3em max(5vw,16px);font-size:var(--sub);white-space:normal}
+.ticker.still p{display:block;width:auto;padding:.3em max(5vw,16px);font-size:var(--sub);line-height:1.3;white-space:normal}
 .ticker.still span::after{content:none}
