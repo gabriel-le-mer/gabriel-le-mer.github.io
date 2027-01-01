@@ -1,5 +1,5 @@
 /* Colors: change them here and the whole site follows */
-:root{--pink:#fdeaff;--violet:#b8b1ff;--blue:#1d12d8;--ink:#140f24;--white:#fff;--r:14px}
+:root{--pink:#fdeaff;--violet:#b8b1ff;--echo1:#9a90ff;--echo2:#cfc8ff;--blue:#1d12d8;--ink:#140f24;--white:#fff;--r:14px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--white);color:var(--ink);color-scheme:light;font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -23,7 +23,7 @@ nav a{color:var(--ink);font-weight:600;text-decoration:none;padding:10px 0}
 nav a:hover{color:var(--blue)}
 .hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
 .hero-text{padding-block:clamp(32px,6vw,90px);align-self:center}
-.hero-in img{width:118%;max-width:none;height:auto;border-radius:0;filter:drop-shadow(-46px 0 0 var(--violet))}
+.hero-in img{width:110%;max-width:none;height:auto;border-radius:0;--gap:clamp(-64px,-4.4vw,-30px);filter:drop-shadow(var(--gap) 0 0 var(--echo1)) drop-shadow(var(--gap) 0 0 var(--echo2))}
 .lead{font-size:clamp(19px,1.9vw,23px);line-height:1.45}
 .now{font-weight:600}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6em}
