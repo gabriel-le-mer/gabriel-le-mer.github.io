@@ -5,19 +5,26 @@
   --deep:#5b4fc4;                                /* small titles, numbers, borders (on white or pink) */
   --blue:#1d12d8;--blue-dark:#150da8;            /* things you can click, and their hover */
   --coral:#ff8a5b;                               /* small warm touch, never for text on white */
-  --r:14px}
+  --r:14px;
+  /* The 6 text sizes of the site (on a phone: 38, 28, 28, 20, 17, 15). Always use one of these */
+  --title:min(70px,max(5.6vw,min(38px,10vw)));   /* page and category titles */
+  --number:min(60px,max(5vw,min(28px,7.2vw)));   /* big numbers */
+  --name:clamp(28px,3.4vw,40px);                 /* main projects */
+  --sub:clamp(20px,1.8vw,23px);                  /* small titles, intro lines, email */
+  --text:17px;                                   /* text, menu, buttons */
+  --small:15px}                                  /* details and labels */
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:40px}html.smooth{scroll-behavior:smooth}
-body{margin:0;background:var(--white);color:var(--ink);color-scheme:light;font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--white);color:var(--ink);color-scheme:light;font:var(--text)/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0 0 .4em;font-variant-numeric:lining-nums;text-wrap:balance}
-h1{font-size:clamp(38px,5.6vw,70px);font-weight:700}
+h1{font-size:var(--title);font-weight:700}
 /* h2 = category, .name = project in Work, h3 = other games, h4 = what I coded */
-h2{font-size:clamp(40px,6vw,74px);font-weight:700;line-height:1}
-h3,h4{font-size:24px;font-weight:700}
-.name{font-size:clamp(28px,3.4vw,40px)}
+h2{font-size:var(--title);font-weight:700;line-height:1}
+h3,h4{font-size:var(--sub);font-weight:700}
+.name{font-size:var(--name)}
 .cat{margin-bottom:clamp(28px,4vw,52px)}
 .cat h2{margin-bottom:.15em}
-.cat p{font-size:clamp(18px,1.8vw,22px);color:var(--soft);margin:0}
+.cat p{font-size:var(--sub);color:var(--soft);margin:0}
 footer .cat p{color:#fff}
 p{margin:0 0 1em;max-width:64ch}
 img,video{height:auto}
@@ -81,7 +88,7 @@ nav a:hover{color:var(--blue);background:rgb(255 255 255/.5)}
 .drops{position:absolute;inset:0;transform:translateX(-10.5%)}
 .drops b{position:absolute;border-radius:50%;background:radial-gradient(closest-side,var(--c) 62%,transparent)}
 @keyframes arrive{from{transform:translateX(-112vw) skewX(-8deg)}}
-.lead{font-size:clamp(19px,1.9vw,23px);line-height:1.45}
+.lead{font-size:var(--sub);line-height:1.45}
 .now{font-weight:600;margin-top:90px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6em}
 .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;padding:12px 22px;border-radius:99px;transition:background .15s,color .15s}
@@ -94,10 +101,10 @@ nav a:hover{color:var(--blue);background:rgb(255 255 255/.5)}
 .role{font-weight:600}
 /* Second line under the role: platform, engine, dates, team */
 .role:has(+.meta){margin-bottom:.1em}
-.meta{color:var(--soft);font-size:15px;line-height:1.5}
+.meta{color:var(--soft);font-size:var(--small);line-height:1.5}
 /* Tools used on each project: small icon + name */
 .tech{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0}
-.tech li{display:flex;align-items:center;gap:7px;background:var(--pink);font-size:14px;font-weight:600;line-height:1;padding:7px 12px 7px 9px;border-radius:99px}
+.tech li{display:flex;align-items:center;gap:7px;background:var(--pink);font-size:var(--small);font-weight:600;line-height:1;padding:7px 12px 7px 9px;border-radius:99px}
 .tech svg{width:20px;height:20px;fill:var(--deep)}
 .pink .tech li{background:var(--white)}
 .meta:has(+.tech){margin-bottom:.7em}
@@ -131,10 +138,10 @@ section:has(>.banner){padding-top:0}
   100%{transform:translate(0,-260px) scale(1.3,1.3);opacity:0}
 }
 .banner h2{margin-bottom:.15em}
-.banner p{font-size:clamp(18px,1.8vw,22px);margin:0}
+.banner p{font-size:var(--sub);margin:0}
 /* Top of the Games & Projects page */
 .top{padding:clamp(36px,5vw,72px) max(5vw,16px)}
-.top h1{font-size:clamp(42px,7.6vw,92px);line-height:1}.top .lead{margin:0}
+.top h1{line-height:1}.top .lead{margin:0}
 /* Home: two cards, then small covers */
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .cards article{background:var(--pink);border-radius:var(--r);padding:clamp(20px,2.6vw,36px);display:flex;flex-direction:column}
@@ -146,16 +153,16 @@ section:has(>.banner){padding-top:0}
 .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .thumbs a{color:var(--ink);text-decoration:none}
 .thumbs img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:12px}
-.thumbs b{display:block;font:700 20px/1.2 Outfit,sans-serif}
+.thumbs b{display:block;font:700 var(--text)/1.2 Outfit,sans-serif}
 .thumbs a:hover b{color:var(--blue)}
-.thumbs span{color:var(--soft);font-size:15px}
+.thumbs span{color:var(--soft);font-size:var(--small)}
 .all{max-width:none;text-align:center;margin:clamp(36px,4.5vw,60px) 0 0}
-.btn.big{font-size:19px;padding:16px 30px}
+.btn.big{padding:16px 30px}
 .split{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .split.even{grid-template-columns:repeat(2,minmax(0,1fr))}
 .project .split.even{align-items:start}
 dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:0 0 1.5em}
-dt{font-size:14px;color:var(--soft)}dd{margin:0;font-weight:600}
+dt{font-size:var(--small);color:var(--soft)}dd{margin:0;font-weight:600}
 .video{position:relative;display:block}
 .video img{width:100%;height:auto}
 .video span{position:absolute;left:16px;bottom:16px;background:var(--blue);color:#fff;font-weight:600;padding:10px 18px;border-radius:99px;transition:background .15s}
@@ -163,7 +170,7 @@ dt{font-size:14px;color:var(--soft)}dd{margin:0;font-weight:600}
 .video:hover span{background:var(--blue-dark)}
 iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 .figs{list-style:none;margin:clamp(28px,4vw,52px) 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;color:var(--soft)}
-.figs b{display:block;font:700 clamp(36px,5vw,64px)/1 Outfit,sans-serif;font-variant-numeric:lining-nums;color:var(--deep)}
+.figs b{display:block;font:700 var(--number)/1 Outfit,sans-serif;font-variant-numeric:lining-nums;color:var(--deep)}
 .coded{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
 .coded.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(32px,4vw,56px)}
 .coded.four{margin-top:clamp(32px,4vw,56px)}
@@ -207,14 +214,14 @@ iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 .cover{position:relative}
 .trophy{position:absolute;bottom:14px;left:14px;display:flex;align-items:center;gap:8px;background:var(--coral);color:var(--ink);font-weight:600;padding:8px 16px 8px 12px;border-radius:99px}
 .more{max-width:none;text-align:center;margin:clamp(32px,4vw,52px) 0 0}
-.more a{display:inline-flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);font:700 24px/1.1 Outfit,sans-serif;text-decoration:none}
+.more a{display:inline-flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);font:700 var(--sub)/1.1 Outfit,sans-serif;text-decoration:none}
 .more img{border-radius:0}
 .more a:hover{color:var(--blue)}
 #about img{width:100%;height:auto}
 
 footer{background:var(--blue);color:#fff}
 footer a,footer a:hover{color:#fff}
-.mail{font-size:min(23px,6.5vw);line-height:1.3;font-weight:600;overflow-wrap:anywhere}
+.mail{font-size:var(--sub);line-height:1.3;font-weight:600;overflow-wrap:anywhere}
 .social{list-style:none;display:flex;gap:min(16px,3vw);margin:28px 0 0;padding:0}
 .social a{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--white);color:var(--blue)}
 .social a:hover{color:var(--blue);background:var(--violet)}
@@ -224,7 +231,7 @@ footer a:focus-visible{outline-color:var(--white)}
   .hero-in,.split,.split.even,.coded,.coded.three,.game,.jams{grid-template-columns:minmax(0,1fr)}
   .hero-text{padding-bottom:0}
   .me{--size:108vw;--right:-9vw;height:70vw}
-  .figs{gap:12px}.figs b{font-size:clamp(25px,6.6vw,44px)}.figs li{font-size:15px;line-height:1.35}
+  .figs{gap:12px}.figs li{font-size:var(--small);line-height:1.35}
 }
 /* Small screens: pages on a first line, sections on a second one. Only the second line follows you */
 @media(max-width:880px){
@@ -238,7 +245,7 @@ footer a:focus-visible{outline-color:var(--white)}
   .cards{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:520px){
-  .wide{display:none}.here{font-size:clamp(12.5px,3.7vw,16px)}.here a{padding-inline:2vw}
+  .wide{display:none}.here{font-size:min(var(--small),3.85vw)}.here a{padding-inline:2vw}
   .thumbs{grid-template-columns:minmax(0,1fr)}
   .shots{grid-template-columns:minmax(0,1fr)}
   .clips{flex-direction:column;align-items:center}
@@ -280,7 +287,7 @@ h2::after,.top h1::after{width:.15em;height:.15em;right:.55em;bottom:-.17em;box-
 @keyframes bob{from{transform:translate(-.03em,.03em)}to{transform:translate(.03em,-.05em)}}
 @media(prefers-reduced-motion:reduce){h2::before,h2::after,.top h1::before,.top h1::after{animation:none}}
 /* Phones: each big title fits on one line, so its shape stays tight */
-@media(max-width:520px){h2,.top h1{font-size:min(10vw,40px);max-width:calc(100% + .36em)}}
+@media(max-width:520px){h2,.top h1{max-width:calc(100% + .36em)}}
 /* Progress line on the right of each category (Games & Projects page) */
 section:has(>.banner){position:relative}
 .rail{--w:8px;position:absolute;right:calc(max(5vw,16px)/2 - var(--w)/2);top:clamp(230px,25vw,330px);bottom:clamp(48px,7vw,96px);width:var(--w);pointer-events:none}
