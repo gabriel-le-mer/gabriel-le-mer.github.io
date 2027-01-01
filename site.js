@@ -128,12 +128,12 @@ document.querySelectorAll('video[data-play]').forEach(v => {
   whenVisible(v, on => on ? v.play().catch(() => {}) : v.pause(), '200px');
 });
 
-// Games & Projects: a thin line on the right of each category. Its bubble goes down as you read, from the start to the end of the category
+// Games & Projects: a thin line on the right of each category. Its small block goes down as you read, from the start to the end of the category
 const rails = [...document.querySelectorAll('section:has(> .banner)')].map(section => {
   const rail = document.createElement('div');
   rail.className = 'rail';
   rail.setAttribute('aria-hidden', 'true');
-  rail.innerHTML = '<div><i></i><b></b></div>';
+  rail.innerHTML = '<div><b></b></div>';
   section.append(rail);
   const r = { section, rail, near: false };
   whenVisible(section, on => { r.near = on; drawRails(); });
