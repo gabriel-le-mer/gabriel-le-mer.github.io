@@ -140,6 +140,9 @@ document.querySelectorAll('video[data-play]').forEach(v => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.preload = 'metadata'; v.controls = true; return; }
   whenVisible(v, on => on ? v.play().catch(() => {}) : v.pause(), '200px');
 });
+// Home: the reflection on "Highlights" runs only while the title is on screen
+const shine = document.querySelector('.shine');
+if (shine && !matchMedia('(prefers-reduced-motion: reduce)').matches) whenVisible(shine, on => shine.classList.toggle('on', on));
 // Home: types then erases what I work on, one word after the other. The rest of the sentence moves with it.
 // Stays as a plain list when the visitor asked for less motion
 const skills = document.querySelector('.skills');
