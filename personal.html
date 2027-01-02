@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Personal &amp; school games, Gabriel Le Mer</title>
+<meta name="claude:search" content="Games made at school or in my free time by Gabriel Le Mer, junior game programmer, in Unity and Unreal Engine.">
+<meta name="description" content="Games made at school or in my free time by Gabriel Le Mer, junior game programmer, in Unity and Unreal Engine.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Personal &amp; school games, Gabriel Le Mer">
+<meta property="og:description" content="Games made at school or in my free time by Gabriel Le Mer, junior game programmer, in Unity and Unreal Engine.">
+<meta property="og:url" content="https://gabriel-le-mer.github.io/personal.html">
+<meta property="og:image" content="https://gabriel-le-mer.github.io/img/share.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=72">
+<link rel="prefetch" href="projects.html">
+<link rel="prefetch" href="jams.html">
+</head>
+<body>
+<!-- Icons for the tools, used in each project -->
+<svg style="display:none" aria-hidden="true">
+<symbol id="i-unity" viewBox="0 0 24 24"><path d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></symbol>
+<symbol id="i-unreal" viewBox="0 0 24 24"><path d="M12 0a12 12 0 1012 12A12 12 0 0012 0zm0 23.52A11.52 11.52 0 1123.52 12 11.52 11.52 0 0112 23.52zm7.13-9.791c-.206.997-1.126 3.557-4.06 4.942l-1.179-1.325-1.988 2a7.338 7.338 0 01-5.804-2.978 2.859 2.859 0 00.65.123c.326.006.678-.114.678-.66v-5.394a.89.89 0 00-1.116-.89c-.92.212-1.656 2.509-1.656 2.509a7.304 7.304 0 012.528-5.597 7.408 7.408 0 013.73-1.721c-1.006.573-1.57 1.507-1.57 2.29 0 1.262.76 1.109.984.923v7.28a1.157 1.157 0 00.148.256 1.075 1.075 0 00.88.445c.76 0 1.747-.868 1.747-.868V9.172c0-.6-.452-1.324-.905-1.572 0 0 .838-.149 1.484.346a5.537 5.537 0 01.387-.425c1.508-1.48 2.929-1.902 4.112-2.112 0 0-2.151 1.69-2.151 3.96 0 1.687.043 5.801.043 5.801.799.771 1.986-.342 3.059-1.441Z"/></symbol>
+<symbol id="i-cpp" viewBox="0 0 24 24"><path d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"/></symbol>
+<symbol id="i-cs" viewBox="0 0 24 24"><path d="M1.194 7.543v8.913c0 1.103.588 2.122 1.544 2.674l7.718 4.456a3.086 3.086 0 0 0 3.088 0l7.718-4.456a3.087 3.087 0 0 0 1.544-2.674V7.543a3.084 3.084 0 0 0-1.544-2.673L13.544.414a3.086 3.086 0 0 0-3.088 0L2.738 4.87a3.085 3.085 0 0 0-1.544 2.673Zm5.403 2.914v3.087a.77.77 0 0 0 .772.772.773.773 0 0 0 .772-.772.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546 2.314 2.314 0 1 1-4.631 0v-3.087c0-.615.244-1.203.679-1.637a2.312 2.312 0 0 1 3.274 0c.434.434.678 1.023.678 1.637a.769.769 0 0 1-.226.545.767.767 0 0 1-1.091 0 .77.77 0 0 1-.226-.545.77.77 0 0 0-.772-.772.771.771 0 0 0-.772.772Zm12.35 3.087a.77.77 0 0 1-.772.772h-.772v.772a.773.773 0 0 1-1.544 0v-.772h-1.544v.772a.773.773 0 0 1-1.317.546.775.775 0 0 1-.226-.546v-.772H12a.771.771 0 1 1 0-1.544h.772v-1.543H12a.77.77 0 1 1 0-1.544h.772v-.772a.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546v.772h1.544v-.772a.773.773 0 0 1 1.544 0v.772h.772a.772.772 0 0 1 0 1.544h-.772v1.543h.772a.776.776 0 0 1 .772.772Zm-3.088-2.315h-1.544v1.543h1.544v-1.543Z"/></symbol>
+<symbol id="i-android" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></symbol>
+<symbol id="i-bp" viewBox="0 0 24 24"><path d="M2 3h7a1 1 0 0 1 1 1v1.500h1.500A3.500 3.500 0 0 1 15 9v6a1 1 0 0 0 0 .500V14a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-1.500h-.500A3.500 3.500 0 0 1 12.500 15V9a1 1 0 0 0-1-1H10v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/></symbol>
+</svg>
+
+<div class="band"><nav>
+  <div class="pages"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Games &amp; Projects</a></div>
+  <div class="here"><a href="projects.html">Professional</a><a href="#personal">Personal<span class="wide"> &amp; school</span></a><a href="jams.html">Game jams</a><a href="#contact">Contact</a></div>
+</nav></div>
+<header class="top pink">
+  <div class="wrap">
+    <h1>Games &amp; Projects</h1>
+    <p class="lead">What I made, and what I coded on each project.</p>
+    <p class="btns tabs"><a class="btn alt" href="projects.html">Professional</a> <a class="btn alt" href="#personal" aria-current="page">Personal &amp; school</a> <a class="btn alt" href="jams.html">Game jams</a></p>
+  </div>
+</header>
+
+<main>
+<!-- ============ PERSONAL ============ -->
+<section class="pink" id="personal">
+  <header class="banner"><div class="wrap"><h2>Personal &amp; school</h2><p>Games made at school or in my free time</p></div></header>
+  <div class="wrap">
+    <article class="game" id="into-the-groove">
+      <div class="media"><img src="img/itg-cover.jpg" alt="Into the Groove cover art" loading="lazy" width="1200" height="675"></div>
+      <div>
+        <h3>Into the Groove</h3>
+        <p class="role">Game programmer</p>
+        <p class="meta">4&nbsp;weeks&nbsp;in&nbsp;2025&nbsp;· Team&nbsp;of&nbsp;8,&nbsp;2&nbsp;programmers</p>
+        <ul class="tech"><li><svg aria-hidden="true"><use href="#i-unity"/></svg>Unity</li><li><svg aria-hidden="true"><use href="#i-cs"/></svg>C#</li><li><svg aria-hidden="true"><use href="#i-android"/></svg>Android</li></ul>
+        <p>A mobile game that mixes puzzles and turn-based tactics. I programmed the grids, the movement and the enemy AI. Each enemy reacts in its own way to where your ships are. I also worked on the game feel, the animations and the mobile optimization.</p>
+        <p><a class="btn store" href="https://williamreppelin.itch.io/into-the-groove">See it on itch.io <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z"/></svg></a></p>
+      </div>
+      <div class="clips row">
+        <video src="img/itg-a.mp4" muted loop playsinline preload="none" data-play aria-label="Three enemy behaviors" width="800" height="452"></video>
+        <img src="img/itg-board.webp" alt="Close view of the grid, with characters, asteroids and target tiles" width="810" height="439" loading="lazy">
+        <video src="img/itg-b.mp4" class="tall" muted loop playsinline preload="none" data-play aria-label="Grid movement on a phone" width="206" height="450"></video>
+      </div>
+    </article>
+
+    <article class="game" id="dead-meat-motors">
+      <div class="media"><img src="img/dmm-cover.jpg" alt="Dead Meat Motors title screen" loading="lazy" width="1200" height="675"></div>
+      <div>
+        <h3>Dead Meat Motors</h3>
+        <p class="role">Game programmer</p>
+        <p class="meta">PC&nbsp;· Sept–Dec&nbsp;2025&nbsp;· Team&nbsp;of&nbsp;8</p>
+        <ul class="tech"><li><svg aria-hidden="true"><use href="#i-unreal"/></svg>Unreal Engine</li><li><svg aria-hidden="true"><use href="#i-cpp"/></svg>C++</li><li><svg aria-hidden="true"><use href="#i-bp"/></svg>Blueprints</li></ul>
+        <p>A couch co-op game where you defend a truck against zombies. I worked on the zombie AI, the turrets and the ammo types. I also worked on the game feel and the camera, so that the screen stays readable with several players.</p>
+        <p><a class="btn store" href="https://williamreppelin.itch.io/deadmeatmotors">Play it on itch.io <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z"/></svg></a></p>
+      </div>
+      <div class="clips pair">
+        <img src="img/dmm-upgrade.jpg" alt="Upgrade screen: panic button, rate of fire, armoured truck and petrol" loading="lazy" width="1280" height="720">
+        <video src="img/dmm-play.mp4" muted loop playsinline preload="none" data-play aria-label="The truck fighting zombies, seen from above" width="1200" height="638"></video>
+      </div>
+    </article>
+
+    <article class="game" id="armless-hero">
+      <div class="media"><a class="video right" data-yt="r238pqnE0aQ" href="https://www.youtube.com/watch?v=r238pqnE0aQ"><img src="img/ah-cover.jpg?v=2" alt="Armless Hero trailer" width="1187" height="668" loading="lazy"><span>Watch the trailer</span></a></div>
+      <div>
+        <h3>Armless Hero</h3>
+        <p class="role">Game programmer</p>
+        <p class="meta">PC&nbsp;· 4&nbsp;weeks&nbsp;in&nbsp;2025</p>
+        <ul class="tech"><li><svg aria-hidden="true"><use href="#i-unreal"/></svg>Unreal Engine</li><li><svg aria-hidden="true"><use href="#i-bp"/></svg>Blueprints</li></ul>
+        <p>A first-person action game where you fight with telekinesis. I made the telekinesis: each object has its own mass and shape, follows your aim smoothly, and keeps its speed when you throw it. I also made the bombs and the potions.</p>
+        <p><a class="btn store" href="https://trixeen.itch.io/armlesshero">Play it on itch.io <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z"/></svg></a></p>
+      </div>
+      <div class="clips">
+        <video src="img/ah-tele.mp4" muted loop playsinline preload="none" data-play aria-label="Telekinesis" width="710" height="430"></video>
+        <video src="img/ah-inter.mp4" muted loop playsinline preload="none" data-play aria-label="Objects and interactions" width="710" height="430"></video>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- The two other categories -->
+<section class="white next">
+  <div class="wrap">
+    <h3>See my other projects</h3>
+    <div>
+      <a href="projects.html"><img src="img/ssm-trailer.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Professional</b>My game on Steam, and my work for companies</span></a>
+      <a href="jams.html"><img src="img/jam-ink-cover.webp" alt="" loading="lazy" width="640" height="512"><span><b>Game jams</b>10+ jams, two 2nd places</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <header class="cat"><h2>Contact</h2><p>Want to work together?</p></header>
+    <p><a class="mail" href="mailto:lemergabriel55@gmail.com">lemergabriel55@gmail.com</a></p>
+    <p class="resume"><a class="btn alt" href="CV_Gabriel_Le_Mer_EN.pdf" target="_blank" rel="noopener">Resume (PDF)</a> <a class="btn alt" href="CV_Gabriel_Le_Mer_FR.pdf" target="_blank" rel="noopener">Resume in French (PDF)</a></p>
+    <ul class="social">
+      <li><a href="mailto:lemergabriel55@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M3 4h18a2 2 0 0 1 1.900 1.400L12 12.700 1.100 5.400A2 2 0 0 1 3 4Zm-2 3.700V18a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V7.700l-10.400 7a1 1 0 0 1-1.200 0L1 7.700Z"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/gabriel-lemer/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+      <li><a href="https://github.com/PerkaBrioche" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+    </ul>
+  </div>
+</footer>
+<script src="site.js?v=15"></script>
+</body>
+</html>

@@ -47,6 +47,17 @@ section,footer{padding:clamp(48px,7vw,96px) max(5vw,16px)}
 .band.follow:not(:hover):not(:has(:focus-visible)){background:rgb(184 177 255/.55);box-shadow:inset 0 -1px rgb(255 255 255/.45)}
 @keyframes drop{from{transform:translateY(-100%)}}
 /* Menu: the two pages on the left, the sections of the current page on the right */
+/* Games & Projects: three pages. The button of the page you are on stays filled */
+.tabs .btn[aria-current]{background:var(--deep);color:#fff}
+/* End of each of these pages: the two other ones */
+.next h3{margin-bottom:20px}
+.next .wrap>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.next a{display:flex;align-items:center;gap:clamp(16px,2vw,28px);padding:14px;border-radius:var(--r);background:var(--pink);color:var(--soft);text-decoration:none}
+.pink.next a{background:var(--white)}
+.next img{flex:none;width:42%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.next b{display:block;margin-bottom:.25em;color:var(--ink);font:700 var(--sub)/1.2 Outfit,sans-serif;transition:color .2s}
+.next a:hover b{color:var(--blue)}
+@media(max-width:800px){.next .wrap>div{grid-template-columns:minmax(0,1fr)}}
 nav{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:0 24px;padding-block:8px}
 nav div{display:flex;gap:0 4px}nav .pages{column-gap:18px}
 nav a{white-space:nowrap;color:var(--ink);font-weight:600;text-decoration:none;padding:6px 14px;margin-block:4px;border-radius:99px;transition:background .2s,color .2s}
@@ -224,6 +235,9 @@ iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 
 footer{background:var(--blue);color:#fff}
 footer a,footer a:hover{color:#fff}
+/* Home: last words, right at the bottom of the page */
+footer:has(.thanks){position:relative}
+.thanks{position:absolute;inset:auto 0 10px;max-width:none;margin:0;text-align:center;font-style:italic;font-size:var(--small);line-height:1.2;color:rgb(255 255 255/.6)}
 .mail{font-size:var(--sub);line-height:1.3;font-weight:600;overflow-wrap:anywhere}
 .social{list-style:none;display:flex;gap:min(16px,3vw);margin:28px 0 0;padding:0}
 .social a{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--white);color:var(--blue)}
@@ -254,7 +268,7 @@ footer a:focus-visible{outline-color:var(--white)}
   .clips{flex-direction:column;align-items:center}
   .clips video,.clips img{height:auto;width:100%}.clips.pair>*{width:100%}.clips .tall{width:60%}
 }
-/* Soft fade between the two pages */
+/* Soft fade between the pages */
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 @media(prefers-reduced-motion:reduce){html.smooth{scroll-behavior:auto}.band.follow{animation:none}.pill.slide{transition:none}.rise{display:none}.enter .me-in>*{animation:none}}
 
@@ -267,15 +281,15 @@ footer a:focus-visible{outline-color:var(--white)}
 .resume .btn.alt{color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .resume .btn.alt:hover{background:#fff;color:var(--blue)}
 /* Hover: everything you can click grows a little, and goes back down when pressed */
-.btn,nav a,.here a,.social a,.video span,.video img,.thumbs a,.jams article,.more img,.store svg,.store img{transition:transform .25s cubic-bezier(.3,.7,.3,1),background .2s,color .2s,box-shadow .2s}
+.btn,nav a,.here a,.social a,.video span,.video img,.thumbs a,.next a,.jams article,.more img,.store svg,.store img{transition:transform .25s cubic-bezier(.3,.7,.3,1),background .2s,color .2s,box-shadow .2s}
 .mail{text-underline-offset:.16em;transition:text-underline-offset .2s}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .btn:hover,nav a:hover,.video:hover span{transform:scale(1.035)}
   .social a:hover,.more a:hover img{transform:scale(1.06)}
-  .thumbs a:hover,.jams article:hover{transform:scale(1.02)}
+  .thumbs a:hover,.next a:hover,.jams article:hover{transform:scale(1.02)}
   .video:hover img{transform:scale(1.01)}
   .store:hover svg,.store:hover img{transform:rotate(-8deg) scale(1.08)}
-  .btn:active,nav a:active,.social a:active,.video:active span,.thumbs a:active,.jams article:active{transform:scale(.985);transition-duration:.08s}
+  .btn:active,nav a:active,.social a:active,.video:active span,.thumbs a:active,.next a:active,.jams article:active{transform:scale(.985);transition-duration:.08s}
 }
 .mail:hover{text-underline-offset:.24em}
 /* Big titles: a soft rounded shape behind the words, with a few tiny bubbles coming off its corners */

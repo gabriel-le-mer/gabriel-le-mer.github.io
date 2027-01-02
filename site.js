@@ -1,4 +1,4 @@
-// Shared by the two pages
+// Shared by all the pages
 const touch = matchMedia('(hover: none) and (pointer: coarse)').matches; // phone or tablet: no bubble effects
 // Runs fn(true) when an element comes near the screen and fn(false) when it leaves, so nothing moves for free
 function whenVisible(el, fn, margin = '0px') {
@@ -20,7 +20,8 @@ document.querySelectorAll('img').forEach(img => {
 {
   const band = document.querySelector('.band');
   // The menu shows the section you are in: the last one whose top has passed 40% of the screen
-  const links = [...band.querySelectorAll('.here a')];
+  const links = [...band.querySelectorAll('.here a[href^="#"]')]; // on Games & Projects, the other links open the other categories
+  const category = !!document.querySelector('.tabs'); // there, the category is lit from the top
   const sections = links.map(a => document.querySelector(a.hash));
   // The pill slides under the name of the current section. It lives in a small layer with a "liquid" filter,
   // so the bubbles look stuck to it before they come off
@@ -76,8 +77,8 @@ document.querySelectorAll('img').forEach(img => {
   let shown = -2, queued = false;
   let clicked = -1, arrived = false; // a clicked section stays lit until you scroll again
   const update = () => {
-    let now = clicked;
-    if (now < 0 && scrollY > 9) {
+    let now = clicked < 0 && category ? 0 : clicked;
+    if (clicked < 0 && scrollY > 9) {
       sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= innerHeight * .4) now = i; });
       if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) now = sections.length - 1;
     }

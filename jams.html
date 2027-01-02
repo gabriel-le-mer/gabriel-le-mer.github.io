@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Game jams, Gabriel Le Mer</title>
+<meta name="claude:search" content="Game jam games by Gabriel Le Mer, junior game programmer: 10+ jams, two 2nd places.">
+<meta name="description" content="Game jam games by Gabriel Le Mer, junior game programmer: 10+ jams, two 2nd places.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Game jams, Gabriel Le Mer">
+<meta property="og:description" content="Game jam games by Gabriel Le Mer, junior game programmer: 10+ jams, two 2nd places.">
+<meta property="og:url" content="https://gabriel-le-mer.github.io/jams.html">
+<meta property="og:image" content="https://gabriel-le-mer.github.io/img/share.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=72">
+<link rel="prefetch" href="projects.html">
+<link rel="prefetch" href="personal.html">
+</head>
+<body>
+<!-- Icons for the tools, used in each project -->
+<svg style="display:none" aria-hidden="true">
+<symbol id="i-unity" viewBox="0 0 24 24"><path d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></symbol>
+<symbol id="i-unreal" viewBox="0 0 24 24"><path d="M12 0a12 12 0 1012 12A12 12 0 0012 0zm0 23.52A11.52 11.52 0 1123.52 12 11.52 11.52 0 0112 23.52zm7.13-9.791c-.206.997-1.126 3.557-4.06 4.942l-1.179-1.325-1.988 2a7.338 7.338 0 01-5.804-2.978 2.859 2.859 0 00.65.123c.326.006.678-.114.678-.66v-5.394a.89.89 0 00-1.116-.89c-.92.212-1.656 2.509-1.656 2.509a7.304 7.304 0 012.528-5.597 7.408 7.408 0 013.73-1.721c-1.006.573-1.57 1.507-1.57 2.29 0 1.262.76 1.109.984.923v7.28a1.157 1.157 0 00.148.256 1.075 1.075 0 00.88.445c.76 0 1.747-.868 1.747-.868V9.172c0-.6-.452-1.324-.905-1.572 0 0 .838-.149 1.484.346a5.537 5.537 0 01.387-.425c1.508-1.48 2.929-1.902 4.112-2.112 0 0-2.151 1.69-2.151 3.96 0 1.687.043 5.801.043 5.801.799.771 1.986-.342 3.059-1.441Z"/></symbol>
+<symbol id="i-cs" viewBox="0 0 24 24"><path d="M1.194 7.543v8.913c0 1.103.588 2.122 1.544 2.674l7.718 4.456a3.086 3.086 0 0 0 3.088 0l7.718-4.456a3.087 3.087 0 0 0 1.544-2.674V7.543a3.084 3.084 0 0 0-1.544-2.673L13.544.414a3.086 3.086 0 0 0-3.088 0L2.738 4.87a3.085 3.085 0 0 0-1.544 2.673Zm5.403 2.914v3.087a.77.77 0 0 0 .772.772.773.773 0 0 0 .772-.772.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546 2.314 2.314 0 1 1-4.631 0v-3.087c0-.615.244-1.203.679-1.637a2.312 2.312 0 0 1 3.274 0c.434.434.678 1.023.678 1.637a.769.769 0 0 1-.226.545.767.767 0 0 1-1.091 0 .77.77 0 0 1-.226-.545.77.77 0 0 0-.772-.772.771.771 0 0 0-.772.772Zm12.35 3.087a.77.77 0 0 1-.772.772h-.772v.772a.773.773 0 0 1-1.544 0v-.772h-1.544v.772a.773.773 0 0 1-1.317.546.775.775 0 0 1-.226-.546v-.772H12a.771.771 0 1 1 0-1.544h.772v-1.543H12a.77.77 0 1 1 0-1.544h.772v-.772a.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546v.772h1.544v-.772a.773.773 0 0 1 1.544 0v.772h.772a.772.772 0 0 1 0 1.544h-.772v1.543h.772a.776.776 0 0 1 .772.772Zm-3.088-2.315h-1.544v1.543h1.544v-1.543Z"/></symbol>
+<symbol id="i-bp" viewBox="0 0 24 24"><path d="M2 3h7a1 1 0 0 1 1 1v1.500h1.500A3.500 3.500 0 0 1 15 9v6a1 1 0 0 0 0 .500V14a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-1.500h-.500A3.500 3.500 0 0 1 12.500 15V9a1 1 0 0 0-1-1H10v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/></symbol>
+</svg>
+
+<div class="band"><nav>
+  <div class="pages"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Games &amp; Projects</a></div>
+  <div class="here"><a href="projects.html">Professional</a><a href="personal.html">Personal<span class="wide"> &amp; school</span></a><a href="#jams">Game jams</a><a href="#contact">Contact</a></div>
+</nav></div>
+<header class="top pink">
+  <div class="wrap">
+    <h1>Games &amp; Projects</h1>
+    <p class="lead">What I made, and what I coded on each project.</p>
+    <p class="btns tabs"><a class="btn alt" href="projects.html">Professional</a> <a class="btn alt" href="personal.html">Personal &amp; school</a> <a class="btn alt" href="#jams" aria-current="page">Game jams</a></p>
+  </div>
+</header>
+
+<main>
+<!-- ============ GAME JAMS ============ -->
+<section class="violet" id="jams">
+  <header class="banner"><div class="wrap"><h2>Game jams</h2><p>10+ jams, two 2nd places</p></div></header>
+  <div class="wrap">
+    <div class="jams">
+      <article><div class="cover"><img src="img/jam-love.jpg" alt="Love Strike artwork" loading="lazy" width="630" height="500"><span class="trophy"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 2h12v2h4v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 15.9V19h4v3H7v-3h4v-3.1A6 6 0 0 1 6.600 12 5 5 0 0 1 2 7V4h4V2Zm0 4H4v1a3 3 0 0 0 2 2.800V6Zm12 0v3.800A3 3 0 0 0 20 7V6h-2Z"/></svg>2nd place</span></div><h3><a href="https://fei-encelade.itch.io/love-strike">Love Strike</a></h3><p class="role">Sole programmer</p>
+        <p class="meta">CS&nbsp;Studio&nbsp;jam&nbsp;· 2&nbsp;days&nbsp;· Team&nbsp;of&nbsp;2</p><ul class="tech"><li><svg aria-hidden="true"><use href="#i-unity"/></svg>Unity</li><li><svg aria-hidden="true"><use href="#i-cs"/></svg>C#</li></ul><p>A rhythm game where you try to stay calm on a date.</p></article>
+      <article><div class="cover"><img src="img/jam-hello.png" alt="Hello World cover: two parents holding a baby, drawn in white lines on black" loading="lazy" width="778" height="606"><span class="trophy"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 2h12v2h4v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 15.9V19h4v3H7v-3h4v-3.1A6 6 0 0 1 6.600 12 5 5 0 0 1 2 7V4h4V2Zm0 4H4v1a3 3 0 0 0 2 2.800V6Zm12 0v3.800A3 3 0 0 0 20 7V6h-2Z"/></svg>2nd place</span></div><h3><a href="https://iikarma.itch.io/hello-world">Hello World</a></h3><p class="role">Sole programmer</p>
+        <p class="meta">Hauts-de-Seine&nbsp;jam&nbsp;· Ages&nbsp;18&nbsp;to&nbsp;24</p><ul class="tech"><li><svg aria-hidden="true"><use href="#i-unity"/></svg>Unity</li><li><svg aria-hidden="true"><use href="#i-cs"/></svg>C#</li></ul><p>You play a home AI that helps two parents with their newborn.</p></article>
+      <article><div class="cover"><video src="img/jam-dimension.mp4" muted loop playsinline preload="none" data-play width="650" height="520" aria-label="Dimension Factory: a dark red corridor that is also the menu"></video></div><h3><a href="https://mr-bass.itch.io/projet-geometry">Dimension Factory</a></h3><p class="role">Gameplay and game feel</p>
+        <p class="meta">Unreal&nbsp;jam&nbsp;· 1&nbsp;week&nbsp;in&nbsp;2025&nbsp;· Team&nbsp;of&nbsp;12, 3&nbsp;programmers</p><ul class="tech"><li><svg aria-hidden="true"><use href="#i-unreal"/></svg>Unreal Engine</li><li><svg aria-hidden="true"><use href="#i-bp"/></svg>Blueprints</li></ul><p>First-person escape game in a strange, non-Euclidean factory.</p></article>
+      <article><img src="img/jam-faceful.webp" alt="Faceful cover: a man holding another face in front of his own, in black and white pixels" loading="lazy" width="650" height="604"><h3><a href="https://th4umas.itch.io/faceful">Faceful</a></h3><p class="role">Programmer</p>
+        <p class="meta">Global&nbsp;Game&nbsp;Jam&nbsp;· Team&nbsp;of&nbsp;5</p><ul class="tech"><li><svg aria-hidden="true"><use href="#i-unity"/></svg>Unity</li><li><svg aria-hidden="true"><use href="#i-cs"/></svg>C#</li></ul><p>A first-person horror game where you hide behind stolen faces.</p></article>
+      <article><img src="img/jam-ink-cover.webp" alt="Ink Rebels cover: a big hand reaching for a small ink creature" loading="lazy" width="640" height="512"><h3><a href="https://perka.itch.io/ink-rebels">Ink Rebels</a></h3><p class="role">Gameplay, AI, game feel and UI</p>
+        <p class="meta">Ludum&nbsp;Dare&nbsp;56&nbsp;· 3&nbsp;days&nbsp;· Team&nbsp;of&nbsp;5</p><ul class="tech"><li><svg aria-hidden="true"><use href="#i-unity"/></svg>Unity</li><li><svg aria-hidden="true"><use href="#i-cs"/></svg>C#</li></ul><p>Action roguelike where you play a scribbled creature.</p></article>
+      <article><img src="img/jam-cartoon.webp" alt="Cartoon Wars artwork: a grinning black cartoon cat on a metal plate, drawn in black and white" loading="lazy" width="720" height="720"><h3><a href="https://afx007.itch.io/cartoonwars">Cartoon Wars</a></h3><p class="role">Programmer</p>
+        <p class="meta">5&nbsp;days&nbsp;· Team&nbsp;of&nbsp;5</p><p>A fast first-person shooter in a castle full of forgotten cartoons.</p></article>
+    </div>
+    <p class="more"><a href="https://perka.itch.io/"><span>More games on itch.io</span><img src="img/logo-itch.png" alt="My games on itch.io" width="64" height="64"></a></p>
+  </div>
+</section>
+
+<!-- The two other categories -->
+<section class="white next">
+  <div class="wrap">
+    <h3>See my other projects</h3>
+    <div>
+      <a href="projects.html"><img src="img/ssm-trailer.jpg" alt="" loading="lazy" width="1280" height="720"><span><b>Professional</b>My game on Steam, and my work for companies</span></a>
+      <a href="personal.html"><img src="img/itg-cover.jpg" alt="" loading="lazy" width="1200" height="675"><span><b>Personal &amp; school</b>Games made at school or in my free time</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <header class="cat"><h2>Contact</h2><p>Want to work together?</p></header>
+    <p><a class="mail" href="mailto:lemergabriel55@gmail.com">lemergabriel55@gmail.com</a></p>
+    <p class="resume"><a class="btn alt" href="CV_Gabriel_Le_Mer_EN.pdf" target="_blank" rel="noopener">Resume (PDF)</a> <a class="btn alt" href="CV_Gabriel_Le_Mer_FR.pdf" target="_blank" rel="noopener">Resume in French (PDF)</a></p>
+    <ul class="social">
+      <li><a href="mailto:lemergabriel55@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M3 4h18a2 2 0 0 1 1.900 1.400L12 12.700 1.100 5.400A2 2 0 0 1 3 4Zm-2 3.700V18a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V7.700l-10.400 7a1 1 0 0 1-1.200 0L1 7.700Z"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/gabriel-lemer/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+      <li><a href="https://github.com/PerkaBrioche" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+    </ul>
+  </div>
+</footer>
+<script src="site.js?v=15"></script>
+</body>
+</html>
