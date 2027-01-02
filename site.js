@@ -4,6 +4,18 @@ const touch = matchMedia('(hover: none) and (pointer: coarse)').matches; // phon
 function whenVisible(el, fn, margin = '0px') {
   new IntersectionObserver(e => fn(e[e.length - 1].isIntersecting), { rootMargin: margin }).observe(el);
 }
+// An image that failed to load is asked for again, twice at most
+document.querySelectorAll('img').forEach(img => {
+  const src = img.getAttribute('src');
+  let tries = 0, waiting = false;
+  const again = () => {
+    if (!src || waiting || tries > 1) return;
+    waiting = true;
+    setTimeout(() => { waiting = false; img.src = src + (src.includes('?') ? '&' : '?') + 'again=' + tries; }, 800 * ++tries);
+  };
+  img.addEventListener('error', again);
+  if (img.complete && !img.naturalWidth) again();
+});
 // The top band starts to follow once it has left the screen, and goes back to normal at the very top
 {
   const band = document.querySelector('.band');
