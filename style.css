@@ -67,7 +67,7 @@ nav a{white-space:nowrap;color:var(--ink);font-weight:600;text-decoration:none;p
 .here a:last-child{margin-right:-12px}
 /* My studio's logo and my name (drawn from the title font, both lines have the same width) */
 nav .brand{align-items:center;justify-content:flex-start;gap:12px;justify-self:start}
-.brand img{height:40px;width:auto;border-radius:6px}.brand .myname{height:38px;border-radius:0}
+.brand img{height:40px;width:auto;border-radius:6px}.brand .myname{height:40px;border-radius:0}
 nav a:hover{color:var(--blue);background:rgb(255 255 255/.5)}
 /* The page you are on, then the section you are in */
 .pages a[aria-current]{color:#fff;background:var(--ink)}
@@ -270,7 +270,7 @@ footer a:focus-visible{outline-color:var(--white)}
 @media(max-width:1240px){
   nav{padding-block:6px}
   nav div{justify-content:space-between}
-  .brand img{height:36px}.brand .myname{height:34px}
+  .brand img{height:36px}.brand .myname{height:36px}
   .pages{height:45px;align-items:center}
   .here{grid-column:1/-1;justify-self:center;max-width:520px;width:100%}.here a:last-child{margin-right:0}
   .band.follow{top:-51px}
