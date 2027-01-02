@@ -49,7 +49,7 @@ section,footer{padding:clamp(48px,7vw,96px) max(5vw,16px)}
 .band.follow{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .band.follow:not(:hover):not(:has(:focus-visible)){background:rgb(184 177 255/.55);box-shadow:inset 0 -1px rgb(255 255 255/.45)}
 @keyframes drop{from{transform:translateY(-100%)}}
-/* Menu: the two pages on the left, the sections of the current page on the right */
+/* Menu: logo and name on the left, the two pages exactly in the middle, the sections of the current page on the right */
 /* Games & Projects: three pages. The button of the page you are on stays filled */
 .tabs .btn[aria-current]{background:var(--deep);color:#fff}
 /* End of each of these pages: the two other ones */
@@ -61,14 +61,18 @@ section,footer{padding:clamp(48px,7vw,96px) max(5vw,16px)}
 .next b{display:block;margin-bottom:.25em;color:var(--ink);font:700 var(--sub)/1.2 Outfit,sans-serif;transition:color .2s}
 .next a:hover b{color:var(--blue)}
 @media(max-width:800px){.next .wrap>div{grid-template-columns:minmax(0,1fr)}}
-nav{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:0 24px;padding-block:8px}
+nav{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:0 16px;padding-block:8px}
 nav div{display:flex;gap:0 4px}nav .pages{column-gap:18px}
 nav a{white-space:nowrap;color:var(--ink);font-weight:600;text-decoration:none;padding:6px 14px;margin-block:4px;border-radius:99px;transition:background .2s,color .2s}
-.pages a:first-child{margin-left:-14px}.here a:last-child{margin-right:-14px}
+.here a:last-child{margin-right:-12px}
+/* My studio's logo and my name (drawn from the title font, both lines have the same width) */
+nav .brand{display:flex;align-items:center;gap:12px;justify-self:start;padding:0;margin:0;background:none;border-radius:8px}
+.brand img{height:40px;width:auto;border-radius:6px}.brand .myname{height:38px;border-radius:0}
 nav a:hover{color:var(--blue);background:rgb(255 255 255/.5)}
 /* The page you are on, then the section you are in */
 .pages a[aria-current]{color:#fff;background:var(--ink)}
-.here{position:relative}
+.here{position:relative;justify-self:end}
+.here a{padding-inline:12px}
 .here a{position:relative;z-index:1;transition:background .2s,color .3s}
 .here a[aria-current]{color:#fff;background:none}
 /* Layer for the pill and its bubbles. .wet = the liquid effect, only while it moves */
@@ -253,19 +257,24 @@ footer a:focus-visible{outline-color:var(--white)}
   .me{--size:108vw;--right:-9vw;height:70vw}
   .figs{gap:12px}.figs li{font-size:var(--small);line-height:1.35}
 }
+/* Very small phones: only the logo */
+@media(max-width:379px){.brand .myname{display:none}}
 /* Small screens: pages on a first line, sections on a second one. Only the second line follows you */
-@media(max-width:880px){
-  nav{flex-direction:column;padding-block:6px}
+@media(max-width:1400px){nav .pages{column-gap:10px}.here a{padding-inline:10px}.here a:last-child{margin-right:-10px}}
+@media(max-width:1240px){
+  nav{padding-block:6px}
   nav div{justify-content:space-between}
-  .pages{height:45px;align-items:center;justify-content:flex-start}
-  .pages a:first-child{margin-left:-8px}.here a:last-child{margin-right:0}
-  .here{max-width:520px;width:100%}
+  .brand img{height:36px}.brand .myname{height:34px}
+  .pages{height:45px;align-items:center}
+  .here{grid-column:1/-1;justify-self:center;max-width:520px;width:100%}.here a:last-child{margin-right:0}
   .band.follow{top:-51px}
-  .band.follow:has(.pages :focus-visible){top:0}
-  .cards{grid-template-columns:minmax(0,1fr)}
+  .band.follow:has(.pages :focus-visible,.brand:focus-visible){top:0}
 }
+@media(max-width:880px){.cards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){
-  .wide{display:none}.here{font-size:min(var(--small),3.85vw)}.here a{padding-inline:2vw}
+  nav{grid-template-columns:auto auto;justify-content:space-between;column-gap:6px}
+  nav .pages{column-gap:2px;font-size:var(--small)}.pages a{padding-inline:10px}nav .brand{gap:8px}.brand img{height:29px}.brand .myname{height:28px}
+  .here{font-size:min(var(--small),3.85vw)}.here a{padding-inline:2vw}
   .thumbs{grid-template-columns:minmax(0,1fr)}
   .shots{grid-template-columns:minmax(0,1fr)}
   .clips{flex-direction:column;align-items:center}
