@@ -253,6 +253,12 @@ iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
 .more img{border-radius:0}
 .more a:hover{color:var(--blue)}
 #about img{width:100%;height:auto}
+/* Behind the About text: things I like, blurred and almost invisible. Change .12 to make them more or less visible */
+#about{position:relative}#about .wrap{position:relative}
+.likes{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.likes svg{position:absolute;width:calc(var(--s)*clamp(70px,8.5vw,140px));height:auto;fill:none;stroke:var(--deep);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:.12;filter:blur(2.5px)}
+@media(max-width:800px){.likes svg{opacity:.09}}
+.likes svg:nth-child(even){stroke:var(--blue)}
 
 footer{background:var(--blue);color:#fff}
 footer a,footer a:hover{color:#fff}
@@ -347,7 +353,17 @@ h2::after{width:.15em;height:.15em;right:.55em;bottom:-.17em;box-shadow:.24em .0
 .ticker{position:relative;z-index:5;background:var(--deep);color:#fff;overflow-x:clip}
 .ticker p{display:flex;width:max-content;max-width:none;margin:0;padding:.05em 0 .13em;font:700 calc(var(--title)*1.12)/.82 Outfit,sans-serif;white-space:nowrap}
 .ticker span{flex:none}
-.ticker span::after{content:"";display:inline-block;width:.2em;height:.2em;margin:0 .55em .2em;border-radius:50%;background:#fff}
+/* Between two sentences: a white bubble that wobbles, pops into droplets, then comes back */
+.pop{position:relative;display:inline-block;width:.36em;height:.36em;margin:0 .5em .13em}
+.pop::before,.pop::after{content:"";position:absolute;border-radius:50%;background:#fff}
+.pop::before{inset:0}
+.pop::after{left:calc(50% - .045em);top:calc(50% - .045em);width:.09em;height:.09em;opacity:0;box-shadow:0 -.27em #fff,.23em -.13em #fff,.23em .14em #fff,0 .27em #fff,-.23em .13em #fff,-.23em -.14em #fff}
+.ticker.on .pop::before{animation:pop 4.5s ease-in-out infinite}
+.ticker.on .pop::after{animation:drops 4.5s ease-out infinite}
+.ticker.on span:nth-child(even) .pop::before,.ticker.on span:nth-child(even) .pop::after{animation-delay:-2.2s}
+.ticker.off .pop::before,.ticker.off .pop::after{animation-play-state:paused}
+@keyframes pop{0%{transform:scale(0)}7%{transform:scale(1.18,1.12)}12%{transform:scale(.94,.98)}17%{transform:none}32%{transform:scale(1.07,.93)}47%{transform:scale(.94,1.06)}62%{transform:scale(1.05,.95)}70%{transform:none;opacity:1}75%{transform:scale(1.35);opacity:1}76.5%,99%{transform:scale(1.45);opacity:0}100%{transform:scale(0);opacity:0}}
+@keyframes drops{0%,74%{transform:scale(.55);opacity:0}76%{transform:scale(.75);opacity:1}90%,100%{transform:scale(1.5);opacity:0}}
 .ticker.on p{animation:ticker 47s linear infinite}
 .ticker:hover p,.ticker.off p{animation-play-state:paused}
 /* On hover, a speech bubble above the mouse shows the whole sentence. site.js sets --x (bubble) and --tail */
@@ -358,12 +374,12 @@ h2::after{width:.15em;height:.15em;right:.55em;bottom:-.17em;box-shadow:.24em .0
 @keyframes ticker{to{transform:translateX(-50%)}}
 /* Less motion asked: one still sentence */
 .ticker.still p{display:block;width:auto;padding:.3em max(5vw,16px);font-size:var(--sub);line-height:1.3;white-space:normal}
-.ticker.still span::after{content:none}
-/* Home: every 7 seconds, a soap-bubble reflection crosses "Highlights", then a tiny spark. Only while the title is on screen */
-.shine{background:linear-gradient(105deg,transparent 42%,rgb(255 255 255/.85) 50%,transparent 58%) 130% 0/260% 100% no-repeat,var(--tint)}
-.shine span{display:block;position:relative;padding-bottom:.24em;margin-bottom:-.24em;background:linear-gradient(105deg,var(--ink) 41%,var(--deep) 46%,#9d8cff 49%,#ec9bb4 52%,var(--deep) 55%,var(--ink) 60%) 130% 0/260% 100% no-repeat,linear-gradient(var(--ink),var(--ink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ticker.still .pop{display:none}
+/* Home: every 4.5 seconds, a discreet dark blue reflection crosses "Highlights", then a tiny spark. Only while the title is on screen */
+.shine{background:linear-gradient(105deg,transparent 42%,rgb(255 255 255/.5) 50%,transparent 58%) 130% 0/260% 100% no-repeat,var(--tint)}
+.shine span{display:block;position:relative;padding-bottom:.24em;margin-bottom:-.24em;background:linear-gradient(105deg,var(--ink) 41%,#1c1660 46%,#2a2196 50%,#1c1660 54%,var(--ink) 59%) 130% 0/260% 100% no-repeat,linear-gradient(var(--ink),var(--ink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .shine span::after{content:"";position:absolute;right:-.2em;top:-.1em;width:.34em;height:.34em;background:var(--coral);clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);transform:scale(0)}
-.shine.on,.shine.on span{animation:shine 7s .5s ease-in-out infinite}
-.shine.on span::after{animation:spark 7s .5s ease-out infinite}
-@keyframes shine{0%{background-position:130% 0,0 0}34%,100%{background-position:-30% 0,0 0}}
-@keyframes spark{0%,22%{transform:scale(0) rotate(-40deg)}27%{transform:scale(1) rotate(0)}37%,100%{transform:scale(0) rotate(50deg)}}
+.shine.on,.shine.on span{animation:shine 4.5s .5s ease-in-out infinite}
+.shine.on span::after{animation:spark 4.5s .5s ease-out infinite}
+@keyframes shine{0%{background-position:130% 0,0 0}53%,100%{background-position:-30% 0,0 0}}
+@keyframes spark{0%,34%{transform:scale(0) rotate(-40deg)}42%{transform:scale(1) rotate(0)}58%,100%{transform:scale(0) rotate(50deg)}}
