@@ -65,6 +65,9 @@ nav{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr
 nav div{display:flex;gap:0 4px}nav .pages{column-gap:18px}
 nav a{white-space:nowrap;color:var(--ink);font-weight:600;text-decoration:none;padding:6px 14px;margin-block:4px;border-radius:99px;transition:background .2s,color .2s}
 .here a:last-child{margin-right:-12px}
+/* Small icon before each page name */
+.pages a{display:inline-flex;align-items:center;gap:.45em}
+.pages svg{flex:none;width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 /* My studio's logo and my name (drawn from the title font, both lines have the same width) */
 nav .brand{align-items:center;justify-content:flex-start;gap:12px;justify-self:start}
 .brand img{height:40px;width:auto;border-radius:6px}.brand .myname{height:40px;border-radius:0}
@@ -285,7 +288,7 @@ footer a:focus-visible{outline-color:var(--white)}
 @media(max-width:880px){.cards{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){
   nav{grid-template-columns:auto auto;justify-content:space-between;column-gap:6px}
-  nav .pages{column-gap:2px;font-size:var(--small)}.pages a{padding-inline:10px}nav .brand{gap:8px}.brand img{height:29px}.brand .myname{height:28px}
+  nav .pages{column-gap:2px;font-size:var(--small)}.pages a{padding-inline:10px}/* phone: only the house for Home */.pages a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}nav .brand{gap:8px}.brand img{height:29px}.brand .myname{height:28px}
   .here{font-size:min(var(--small),3.85vw)}.here a{padding-inline:2vw}
   .thumbs{grid-template-columns:minmax(0,1fr)}
   .shots{grid-template-columns:minmax(0,1fr)}
