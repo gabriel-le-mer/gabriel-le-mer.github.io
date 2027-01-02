@@ -14,6 +14,9 @@
   --text:17px;                                   /* text, menu, buttons */
   --small:15px}                                  /* details and labels */
 *{box-sizing:border-box;min-width:0}
+/* Mouse: a violet arrow, white with two bubbles on everything you can click. The PNG is for browsers that refuse SVG here */
+html{cursor:url(img/cursor.svg) 4 3,url(img/cursor.png) 4 3,auto}
+a{cursor:url(img/cursor-link.svg) 4 3,url(img/cursor-link.png) 4 3,pointer}
 html{scroll-padding-top:40px}html.smooth{scroll-behavior:smooth}
 body{margin:0;background:var(--white);color:var(--ink);color-scheme:light;font:var(--text)/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0 0 .4em;font-variant-numeric:lining-nums;text-wrap:balance}
