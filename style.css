@@ -171,9 +171,9 @@ section:has(>.banner){padding-top:0}
 }
 .banner h2{margin-bottom:.15em}
 .banner p{font-size:var(--sub);margin:0}
-/* Top of the Games & Projects page */
-.top{padding:clamp(36px,5vw,72px) max(5vw,16px)}
-.top h1{line-height:1}.top .lead{margin:0}
+/* Top of the Games & Projects pages: only the three buttons, in the middle */
+.top{padding:clamp(22px,2.6vw,34px) max(5vw,16px)}
+.tabs{justify-content:center;max-width:none;margin:0}
 /* Home: one big card, two cards, then small covers */
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .card,.cards article{background:var(--pink);border-radius:var(--r);padding:clamp(20px,2.6vw,36px)}
@@ -320,20 +320,20 @@ footer a:focus-visible{outline-color:var(--white)}
 }
 .mail:hover{text-underline-offset:.24em}
 /* Big titles: a soft rounded shape behind the words, with a few tiny bubbles coming off its corners */
-h2,.top h1{--tint:var(--pink);position:relative;isolation:isolate;width:fit-content;max-width:100%;background:var(--tint);border-radius:.42em;padding:.16em .36em .22em;margin-left:-.36em}
-.pink h2,.top h1{--tint:#f5dffb}
+h2{--tint:var(--pink);position:relative;isolation:isolate;width:fit-content;max-width:100%;background:var(--tint);border-radius:.42em;padding:.16em .36em .22em;margin-left:-.36em}
+.pink h2{--tint:#f5dffb}
 .banner h2{--tint:#675cca}
 footer h2{--tint:#2c22de}
 .cat h2,.banner h2{margin-bottom:.28em}
-h2::before,h2::after,.top h1::before,.top h1::after{content:"";position:absolute;z-index:-1;border-radius:50%;background:var(--tint);animation:bob 7s ease-in-out infinite alternate}
-h2::before,.top h1::before{width:.2em;height:.2em;right:-.2em;top:-.02em;box-shadow:.17em -.15em 0 -.045em var(--tint),-.3em -.12em 0 -.06em var(--tint)}
-h2::after,.top h1::after{width:.15em;height:.15em;right:.55em;bottom:-.17em;box-shadow:.24em .06em 0 -.035em var(--tint);animation-delay:-3.5s}
+h2::before,h2::after{content:"";position:absolute;z-index:-1;border-radius:50%;background:var(--tint);animation:bob 7s ease-in-out infinite alternate}
+h2::before{width:.2em;height:.2em;right:-.2em;top:-.02em;box-shadow:.17em -.15em 0 -.045em var(--tint),-.3em -.12em 0 -.06em var(--tint)}
+h2::after{width:.15em;height:.15em;right:.55em;bottom:-.17em;box-shadow:.24em .06em 0 -.035em var(--tint);animation-delay:-3.5s}
 @keyframes bob{from{transform:translate(-.03em,.03em)}to{transform:translate(.03em,-.05em)}}
-@media(prefers-reduced-motion:reduce){h2::before,h2::after,.top h1::before,.top h1::after{animation:none}}
+@media(prefers-reduced-motion:reduce){h2::before,h2::after{animation:none}}
 /* Phones: each big title fits on one line, so its shape stays tight */
-@media(max-width:520px){h2,.top h1{max-width:calc(100% + .36em)}}
+@media(max-width:520px){h2{max-width:calc(100% + .36em)}}
 /* Phones and tablets: the tiny bubbles around the titles stay still */
-@media(hover:none) and (pointer:coarse){h2::before,h2::after,.top h1::before,.top h1::after{animation:none}}
+@media(hover:none) and (pointer:coarse){h2::before,h2::after{animation:none}}
 /* Home: gameplay, AI and game feel are typed then erased one after the other. Screen readers get the full list */
 .typing{white-space:nowrap}
 .typing i{display:inline-block;width:2px;height:1.05em;margin:0 -.06em 0 .06em;vertical-align:-.16em;border-radius:1px;background:currentColor;animation:caret 1.1s step-end infinite}
