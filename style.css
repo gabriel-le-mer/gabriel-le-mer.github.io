@@ -305,13 +305,6 @@ h2::after,.top h1::after{width:.15em;height:.15em;right:.55em;bottom:-.17em;box-
 @media(prefers-reduced-motion:reduce){h2::before,h2::after,.top h1::before,.top h1::after{animation:none}}
 /* Phones: each big title fits on one line, so its shape stays tight */
 @media(max-width:520px){h2,.top h1{max-width:calc(100% + .36em)}}
-/* Progress line on the right of each category (Games & Projects page) */
-section:has(>.banner){position:relative}
-.rail{--w:8px;position:absolute;right:calc(max(5vw,16px)/2 - var(--w)/2);top:clamp(230px,25vw,330px);bottom:clamp(48px,7vw,96px);width:var(--w);pointer-events:none}
-.rail>div{position:sticky;top:calc(50vh - 14vh + 24px);height:28vh;container-type:size}
-.rail>div::before{content:"";position:absolute;left:calc(50% - 1.5px);top:0;width:3px;height:100%;border-radius:2px;background:var(--deep);opacity:.28}
-.rail b{position:absolute;left:0;top:0;width:100%;height:22cqh;border-radius:2px;background:var(--deep);transform:translateY(calc(var(--done,0)*78cqh))}
-@media(max-width:800px){.rail{--w:6px}.rail>div::before{width:2px;left:calc(50% - 1px)}}
 /* Phones and tablets: the tiny bubbles around the titles stay still */
 @media(hover:none) and (pointer:coarse){h2::before,h2::after,.top h1::before,.top h1::after{animation:none}}
 /* Home: gameplay, AI and game feel are typed then erased one after the other. Screen readers get the full list */

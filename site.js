@@ -140,33 +140,6 @@ document.querySelectorAll('video[data-play]').forEach(v => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.preload = 'metadata'; v.controls = true; return; }
   whenVisible(v, on => on ? v.play().catch(() => {}) : v.pause(), '200px');
 });
-
-// Games & Projects: a thin line on the right of each category. Its small block goes down as you read, from the start to the end of the category
-const rails = [...document.querySelectorAll('section:has(> .banner)')].map(section => {
-  const rail = document.createElement('div');
-  rail.className = 'rail';
-  rail.setAttribute('aria-hidden', 'true');
-  rail.innerHTML = '<div><b></b></div>';
-  section.append(rail);
-  const r = { section, rail, near: false };
-  whenVisible(section, on => { r.near = on; drawRails(); });
-  return r;
-});
-function drawRails() {
-  for (const { section, rail, near } of rails) {
-    if (!near) continue;
-    const box = section.getBoundingClientRect();
-    const start = document.querySelector('.band').offsetHeight; // the menu covers the top of the screen
-    const done = (start - box.top) / (box.height - innerHeight + start);
-    rail.style.setProperty('--done', Math.min(1, Math.max(0, done)).toFixed(4));
-  }
-}
-if (rails.length) {
-  let waiting = false;
-  const ask = () => { if (!waiting) { waiting = true; requestAnimationFrame(() => { waiting = false; drawRails(); }); } };
-  addEventListener('scroll', ask, { passive: true });
-  addEventListener('resize', ask);
-}
 // Home: types then erases what I work on, one word after the other. The rest of the sentence moves with it.
 // Stays as a plain list when the visitor asked for less motion
 const skills = document.querySelector('.skills');
